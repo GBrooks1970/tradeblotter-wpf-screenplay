@@ -11,6 +11,56 @@ Start with the [SUT learning guide](src/TradeBlotter.Sut/README.md) for the
 application's purpose, design, order flow, simulated behaviour and automation
 support, illustrated with Mermaid diagrams and a guided exercise.
 
+## Development Workflow
+
+Backlog v12 parks TB-08B until a licensed Ranorex SDK is available and the owner resumes work.
+Preserve the driver boundary and the historical implementation logs.
+
+  - **What is authoritative now?** Read the [backlog](docs/backlog.md),
+    [plan index](docs/implementation-plans/_index.md) and [local decisions](#local-decisions-and-checks).
+    An older worklist or handover grants no new authority.
+  - **Does the change need a plan?** Record the reason for routine inspection,
+    planning, factual updates, handovers or corrections that preserve meaning.
+    Existing checks still apply. For substantive work use the
+    [plan template](docs/templates/implementation-plan.template.md), save and
+    index the full proposal, present it and wait for explicit approval of that version.
+  - **May work start or continue?** Record the owner, date, scope, version and
+    merge authority. Commit the approved plan and index first. Recheck before
+    starting, resuming, each loop and delegation. Stop on missing, stale,
+    conflicting or withdrawn permission. When unattended, record the hold
+    and next decision. For material changes preserve the old plan, link both
+    versions and seek fresh approval.
+  - **What proves delivery?** Run the checks below, including a failing control
+    and recovery. Inspect [CI](.github/workflows/ci.yml) on the exact draft
+    and integrated revisions. The owner decides each merge. Withdraw a failed
+    draft or propose a reviewed revert and repeat affected checks.
+  - **What remains?** Append commands, counts, skips, limitations, rollback
+    and open decisions to Outcome. Verify integration and any deployment before
+    dating delivery. Update the index and link [logs](docs/implementation-logs/)
+    and handover evidence. Ask the maintainer for private records when needed.
+    Keep public summaries role-based and usable from this checkout.
+
+Track `approved` and `delivered` independently. Use `pending` before each starts,
+`in-progress` during review or delivery and a quoted UTC date when achieved.
+Stop on `blocked`, `deferred`, `rejected`, `cancelled` or `superseded`. Preserve
+earned dates and record why work stopped. Recheck authority before continuing.
+See the [workflow decision](docs/implementation-plans/2026-12-10_lifecycle-p7-b3-workflow.md).
+
+### Local decisions and checks
+
+Follow the [contract](docs/project-contract.md), [driver
+decision](docs/adr/0001-driver-isolation-and-benchmark-evidence.md), [parking
+log](docs/implementation-logs/2026-09-28_tb01-tb08a-delivery-and-parking.md) and [Windows CI
+record](docs/windows-ci.md).
+
+On Windows with .NET 9 run all six non-UI Release commands in the
+[contract](docs/project-contract.md). Scan live documents for placeholders. Leave the SUT and
+interactive probe stopped for local documentation checks. Inspect both hosted jobs. Require
+`scripts/verify-ci.ps1` and five fresh TRX reports (29 framework, 34 Screenplay, 10 BDD, one
+native, 12 benchmark tests), native evidence, cleanup and the separate ten-scenario
+[WinAppDriver comparison](docs/winappdriver-parity.md). Label measured, simulated and
+unavailable results separately.
+
 ## Prerequisites and build
 
 Use Windows with the .NET 9 SDK. Run these commands from the repository root:
