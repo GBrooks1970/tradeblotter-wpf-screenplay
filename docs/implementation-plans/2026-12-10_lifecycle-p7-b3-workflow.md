@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-09T18:15Z
-updated: 2026-12-10T18:43Z
+updated: 2026-12-10T20:03Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: LIFECYCLE-P7-B3
-status: in-progress
+status: implemented
 approved: "2026-12-10"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-10"
+delivered-by: Codex under owner authority
+pull-request: https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/15
+merge-commit: 9032db464d9dd6e482fce55daf436496cdd68836
 local-edition-created: 2026-12-10T18:41Z
 language: en-GB
 ---
@@ -77,5 +80,35 @@ Warn the maintainer if a previously recorded adoption becomes invalid.
 
 ## Outcome
 
-Approval recorded before guidance changes. The README and template are ready for checks.
-Record review evidence against the exact draft and verify the merge before closure.
+Verified on 10 December 2026. The owner authorised the merge of
+[PR 15](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/15). It merged at 19:53:11 UTC. The integrated tree
+matched the reviewed head `50e86ef` exactly. The [main checks](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/48633428624) passed.
+
+  - **Scope.** The approved plan and index preceded guidance. Only four
+    documentation files changed. The public decision above summarises the
+    approved scope by role. The maintainer retains the original wording.
+  - **Navigation.** The merged export resolved 34 references with exact case
+    and anchors. Removing the heading or breaking the index link failed.
+    Restoration passed. Tracked files stayed unchanged in the test exports.
+  - **Authority rehearsal.** On the identical reviewed tree, fixtures covered
+    a proposal, a reciprocal replacement and rejection of a broken reverse
+    link. Missing, withdrawn and superseded authority stopped simulated
+    starts, resumes, loops and delegation. This tested the written procedure
+    using examples. No autonomous agent run was exercised.
+  - **TradeBlotter.** All six local non-UI Release commands passed on Windows
+    with .NET SDK 9.0.321. The driver and Screenplay suites passed 29 and
+    34 tests respectively with no skips. Local checks left the SUT and
+    interactive probe stopped. The 22 live and historical non-template
+    Markdown files passed the placeholder scan on this tree.
+  - **Hosted desktop.** Both Windows jobs passed. The five desktop TRX reports
+    contained 29 framework, 34 Screenplay, ten BDD, one native application
+    and 12 benchmark passes. The job checked for leftover application processes.
+    WinAppDriver passed the same ten named scenarios and reported server
+    cleanup. Both evidence archive hashes matched GitHub.
+  - **Limits.** The comparison recorded three passing measured iterations
+    for each of FlaUI and WinAppDriver. Ranorex mock observations were
+    simulated. Native Ranorex was unavailable. TB-08B stays parked.
+    This workflow has no site deployment.
+
+The owner decides the separate review of this record. Recheck links after
+integration and preserve this evidence if later work changes the site or checks.
