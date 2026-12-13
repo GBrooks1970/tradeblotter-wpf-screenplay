@@ -79,6 +79,75 @@ public class BenchmarkTests
     [Test]
     public void UnknownDriverFailsClearly() => Assert.Throws<ArgumentException>(() => EngineCatalog.Resolve("ranorexx"));
 
+    // TB-CAND-02: negative controls for the empty-sample exit code and the CLI guards.
+    [Test]
+    public void EmptySampleListFailsWhetherOrNotUnavailableIsAllowed()
+    {
+        Assert.That(BenchmarkRunner.ExitCode([], allowUnavailable: false), Is.EqualTo(1));
+        Assert.That(BenchmarkRunner.ExitCode([], allowUnavailable: true), Is.EqualTo(1));
+    }
+
+    private static IEnumerable<string[]> MalformedArguments()
+    {
+        yield return ["--unknown=1"];
+        yield return ["--drivers"];
+        yield return ["--drivers=flaui", "--drivers=flaui"];
+    }
+
+    [TestCaseSource(nameof(MalformedArguments))]
+    public void UnknownMalformedOrDuplicateArgumentsFailBeforeExecution(string[] args)
+    {
+        var error = Assert.Throws<ArgumentException>(() => BenchmarkCommandLine.Parse(args));
+        Assert.That(error!.Message, Does.StartWith("Unknown, duplicate or malformed argument"));
+    }
+
+    [Test]
+    public void DuplicateDriversFailBeforeExecution() =>
+        Assert.Throws<ArgumentException>(() => BenchmarkCommandLine.Parse(["--drivers=flaui,ranorex-mock,flaui"]));
+
+    [Test]
+    public void MissingSutFailsBeforeExecution()
+    {
+        var missing = Path.Combine(Path.GetTempPath(), $"no-sut-{Guid.NewGuid():N}.exe");
+        var error = Assert.Throws<FileNotFoundException>(() =>
+            BenchmarkCommandLine.Parse(["--drivers=ranorex-mock", $"--sut={missing}"]));
+        Assert.That(error!.FileName, Is.EqualTo(missing));
+    }
+
+    [Test]
+    public void ExistingOutputDirectoryIsNeverOverwritten()
+    {
+        using var temp = new TempFolder();
+        Assert.Throws<IOException>(() =>
+            BenchmarkCommandLine.Parse(["--drivers=ranorex-mock", $"--sut={temp.Sut}", $"--output={temp.Path}"]));
+    }
+
+    [Test]
+    public void ValidArgumentsParseWithoutCreatingEvidence()
+    {
+        using var temp = new TempFolder();
+        var output = Path.Combine(temp.Path, "evidence");
+        var command = BenchmarkCommandLine.Parse(["--drivers=flaui,ranorex-mock", $"--sut={temp.Sut}", $"--output={output}"]);
+        Assert.That(command.Drivers, Is.EqualTo(new[] { "flaui", "ranorex-mock" }));
+        Assert.That(command.Options, Is.EqualTo(new BenchmarkOptions()));
+        Assert.That(command.AllowUnavailable, Is.False);
+        Assert.That(command.Revision, Is.EqualTo("UNKNOWN"));
+        Assert.That(Directory.Exists(output), Is.False, "Parsing must not create the evidence directory.");
+    }
+
+    private sealed class TempFolder : IDisposable
+    {
+        public string Path { get; } = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"bench-cli-{Guid.NewGuid():N}");
+        public string Sut { get; }
+        public TempFolder()
+        {
+            Directory.CreateDirectory(Path);
+            Sut = System.IO.Path.Combine(Path, "TradeBlotter.Sut.exe");
+            File.WriteAllText(Sut, "placeholder");
+        }
+        public void Dispose() => Directory.Delete(Path, recursive: true);
+    }
+
     [Test]
     public void MockRejectsUnimplementedDesktopActions()
     {

@@ -57,7 +57,7 @@ On Windows with .NET 9 run all six non-UI Release commands in the
 [contract](docs/project-contract.md). Scan live documents for placeholders. Leave the SUT and
 interactive probe stopped for local documentation checks. Inspect both hosted jobs. Require
 `scripts/verify-ci.ps1` and five fresh TRX reports (29 framework, 34 Screenplay, 10 BDD, one
-native, 12 benchmark tests), native evidence, cleanup and the separate ten-scenario
+native, 20 benchmark tests), native evidence, cleanup and the separate ten-scenario
 [WinAppDriver comparison](docs/winappdriver-parity.md). Label measured, simulated and
 unavailable results separately.
 
@@ -107,7 +107,7 @@ See [Screenplay core and actor roles](docs/screenplay-core.md) for TB-02 usage.
 See [order-placement BDD](docs/order-placement-bdd.md) for the four real-desktop scenarios and run command.
 
 Run `./scripts/verify-ci.ps1` in PowerShell 7 on a Windows desktop to reproduce
-the CI gate: ten builds and 86 tests with TRX output and exact-count checks,
+the CI gate: the evidence check tests, ten builds and 94 tests with TRX output and exact-count checks,
 followed by FlaUI benchmark observations and explicit mock/unavailable records.
 
 See [benchmark harness and staged Ranorex delivery](docs/benchmark-harness.md)

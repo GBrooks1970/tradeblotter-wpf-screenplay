@@ -12,6 +12,7 @@ foreach ($option in $Options) {
 }
 if (-not $IsWindows) { throw 'Windows is required.' }
 $repo = Split-Path $PSScriptRoot -Parent
+Import-Module (Join-Path $PSScriptRoot 'TrxEvidence.psm1') -Force
 $run = Join-Path $repo "TestResults/$Driver/$([Guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $run -Force | Out-Null
 $oldDriver = $env:TRADEBLOTTER_DRIVER
@@ -57,19 +58,14 @@ try {
     }
     & dotnet test tests/TradeBlotter.Specs/TradeBlotter.Specs.csproj --configuration Release --filter 'FullyQualifiedName~TradeBlotter.Specs.Features' --results-directory $run --logger 'trx;LogFileName=bdd.trx' --logger 'console;verbosity=normal' --blame-hang-timeout 90s --blame-hang-dump-type none
     if ($LASTEXITCODE -ne 0) { throw "BDD failed for $Driver. See $run." }
-    [xml] $trx = Get-Content "$run/bdd.trx" -Raw
-    $counts = $trx.TestRun.ResultSummary.Counters
-    if ([int]$counts.total -ne 10 -or [int]$counts.executed -ne 10 -or [int]$counts.passed -ne 10) { throw "Expected 10 executed and passed scenarios: $($counts.OuterXml)" }
+    Assert-TrxCounts -Path "$run/bdd.trx" -Name 'bdd' -Expected 10
     Write-Host "VERIFIED ${Driver}: 10/10 unchanged BDD scenarios passed."
     if ($Benchmark) {
         $benchmarkDrivers = if ($Driver -eq 'winappdriver') { @('flaui','winappdriver','ranorex-mock','ranorex') } else { @('flaui','ranorex-mock','ranorex') }
         & "$PSScriptRoot/run-benchmarks.ps1" -Drivers $benchmarkDrivers -AllowUnavailable -Output (Join-Path $run 'benchmark')
         # This job promises a native sample for its selected driver. The allowed
         # unavailable row is Ranorex only, not a way to hide failed prerequisites.
-        $samples = @(Import-Csv (Join-Path $run 'benchmark/samples.csv'))
-        if (@($samples | Where-Object { $_.engine -eq $Driver -and $_.phase -eq 'measured' -and $_.status -eq 'PASS' }).Count -ne 3) {
-            throw "Expected three native benchmark samples for $Driver."
-        }
+        Assert-BenchmarkSamples -Path (Join-Path $run 'benchmark/samples.csv') -Engine $Driver -Expected 3
     }
 }
 finally {
