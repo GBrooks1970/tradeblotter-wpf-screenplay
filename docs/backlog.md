@@ -8,8 +8,8 @@
 
 # TradeBlotter.WPF — Backlog
 
-**Version:** 12 — parked pending licensed Ranorex; session closure recorded
-**Last Updated:** 2026-09-28
+**Version:** 13 — two unauthorised candidates (TB-CAND-01, TB-CAND-02) added from the portfolio verdict-script survey (P-15); still parked pending licensed Ranorex. Version 12: session closure recorded.
+**Last Updated:** 2026-12-13
 **Based on:** [`project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md`](../../project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md) and [`portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md`](../../portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md)
 
 This backlog tracks the architecture, test automation harness, Screenplay pattern implementation, multi-driver abstraction, and CI delivery for the TradeBlotter.WPF desktop automation project.
@@ -299,6 +299,42 @@ Without a robust driver abstraction layer, test step definitions directly couple
 
 **Resolution:** Scaffolded dark-mode WPF trading blotter (`TradeBlotter.Sut`) and executed 7-step feasibility probe (`TradeBlotter.Probe`) using FlaUI.UIA3 on .NET 9. Validated cold boot latency (2,576 ms), UIA3 tree discovery (5/5 controls), DataGrid row access (4/4 seed rows), modal dialog order submission (`ORD-2026-0905`), memory telemetry (162.97 MB), and clean process teardown (2,118 ms, 0 orphans). Formal verdict: **FEASIBLE — GO**.  
 **See:** [`portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md`](../../portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md) and commit `5ef2eb5` (`tradeblotter-wpf-screenplay` repo).
+
+---
+
+## Candidates (not authorised)
+
+Added on 2026-12-13 from P-15 batch 2: the portfolio
+[verdict-script survey](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_VERDICT_SCRIPT_NEGATIVE_CONTROLS_SURVEY_2026-12-12.md),
+read at `d2af5cc`, routed under the owner-approved
+[batch 2 plan](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-12_p15-phase1-batch2-sort-remaining-rows.md).
+Neither is started or authorised, neither is counted as outstanding, and neither changes the
+parked state: each needs an implementation plan and owner approval first.
+
+#### TB-CAND-01: Prove the TRX count gates fail on a missing, empty or malformed result — Score: 11
+
+**Priority Score:** Security Impact (1) + Breakage Probability (6) + Maintenance Burden (4) = **11 points**
+
+`scripts/verify-ci.ps1` (desktop "Restore, build and test") throws unless each TRX file's total,
+executed and passed counts equal the hard-coded values (29/34/10/1/12), and `scripts/run-bdd.ps1`
+(winappdriver "Execute unchanged BDD suite") throws unless the BDD TRX shows 10/10/10 and, with
+`-Benchmark`, `samples.csv` has exactly three measured PASS rows. Neither script has a test. A
+missing or malformed TRX fails only through incidental PowerShell errors, and nothing proves that.
+Suggested: Pester (or script-level) cases that feed each script a missing, an empty and a malformed
+TRX, and a short `samples.csv`, and expect a non-zero exit.
+
+#### TB-CAND-02: Test the benchmark runner's empty-sample and CLI guards — Score: 6
+
+**Priority Score:** Security Impact (0) + Breakage Probability (3) + Maintenance Burden (3) = **6 points**
+
+`tools/TradeBlotter.Benchmarks/BenchmarkRunner.cs` `ExitCode` returns 1 for an empty sample list,
+but only the UNAVAILABLE and ERROR rows are tested. `tools/TradeBlotter.Benchmarks/Program.cs`
+checks its arguments, a missing SUT executable and an existing output directory, but only an
+invalid options object and an unknown driver are tested. Suggested: unit tests for the empty
+sample list and for each untested CLI guard.
+
+The survey's other rows here (`scripts/setup-winappdriver-ci.ps1` and the feasibility probe) were
+closed by owner decision as environment setup and a probe that is not run in CI.
 
 ---
 
