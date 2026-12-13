@@ -1,12 +1,14 @@
 ---
 version: 1
 created: 2026-12-13T21:38Z
-updated: 2026-12-13T21:38Z
+updated: 2026-12-13T21:39Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-CAND-01, TB-CAND-02
-status: proposed
-approved: in-progress
+status: approved
+approved: "2026-12-13"
+approved-by: project owner
+merge-authority: owner
 delivered: pending
 language: en-GB
 ---
@@ -110,7 +112,15 @@ Read on 13 December 2026 at `main` `b9bfbd7`, in a separate worktree. No project
 
 ## Owner authorisation
 
-Pending.
+Approved on 2026-12-13 by the project owner:
+
+> Approve as recommended
+
+  - **Scope:** plan v1 as written, with D1 (a) to D5 (a). TB-CAND-01 and TB-CAND-02 go ahead as a
+    scoped exception; TB-08B and the project stay parked.
+  - **D4 (a)** is the owner's OK to install the .NET 9 SDK with winget on this PC.
+  - **Merge authority:** not given. Each PR, this plan's included, waits for the owner's
+    instruction to merge.
 
 ## Outcome
 
