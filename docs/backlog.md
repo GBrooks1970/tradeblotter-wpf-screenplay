@@ -8,8 +8,8 @@
 
 # TradeBlotter.WPF — Backlog
 
-**Version:** 14 — TB-CAND-01 and TB-CAND-02 delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md), awaiting merge; TB-08B and the project stay parked pending licensed Ranorex. Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
-**Last Updated:** 2026-12-13
+**Version:** 15 — TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`); TB-08B and the project stay parked pending licensed Ranorex. Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
+**Last Updated:** 2026-12-14
 **Based on:** [`project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md`](../../project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md) and [`portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md`](../../portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md)
 
 This backlog tracks the architecture, test automation harness, Screenplay pattern implementation, multi-driver abstraction, and CI delivery for the TradeBlotter.WPF desktop automation project.
@@ -309,11 +309,11 @@ Added on 2026-12-13 from P-15 batch 2: the portfolio
 read at `d2af5cc`, routed under the owner-approved
 [batch 2 plan](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-12_p15-phase1-batch2-sort-remaining-rows.md).
 Both were approved on 2026-12-13 as a scoped exception (plan decision D1) and delivered the same
-day; neither changes the parked state of TB-08B. Evidence: [implementation log](implementation-logs/2026-12-13_tb-cand-01-02-negative-controls.md).
+day and merged on 2026-12-14 (#20, `ebf50d0`); neither changes the parked state of TB-08B. Evidence: [implementation log](implementation-logs/2026-12-13_tb-cand-01-02-negative-controls.md).
 
 #### TB-CAND-01: Prove the TRX count gates fail on a missing, empty or malformed result — Score: 11
 
-**Status:** Done 2026-12-13, awaiting merge. Both scripts now call one shared check,
+**Status:** Done 2026-12-13, merged 2026-12-14 (#20, `ebf50d0`). Both scripts now call one shared check,
 `scripts/TrxEvidence.psm1`, which names the suite and the cause for each bad input.
 `scripts/tests/Test-TrxEvidence.ps1` (17 cases) runs first in `verify-ci.ps1`. As found, every bad
 input already failed, but seven of eight TRX cases did so through incidental errors.
@@ -330,7 +330,7 @@ TRX, and a short `samples.csv`, and expect a non-zero exit.
 
 #### TB-CAND-02: Test the benchmark runner's empty-sample and CLI guards — Score: 6
 
-**Status:** Done 2026-12-13, awaiting merge. The CLI checks moved, unchanged, into
+**Status:** Done 2026-12-13, merged 2026-12-14 (#20, `ebf50d0`). The CLI checks moved, unchanged, into
 `BenchmarkCommandLine`; eight new tests cover the empty sample list and each guard, taking the
 benchmark suite from 12 to 20 and the default gate from 86 to 94 tests. Every guard already
 worked; removing two of them made the matching tests fail.

@@ -1,15 +1,18 @@
 ---
-version: 1
+version: 2
 created: 2026-12-13T21:38Z
-updated: 2026-12-13T21:47Z
+updated: 2026-12-14T08:20Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-CAND-01, TB-CAND-02
-status: in-progress
+status: implemented
 approved: "2026-12-13"
 approved-by: project owner
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-14"
+delivered-by: pull-request
+pull-request: 20
+merge-commit: ebf50d0
 language: en-GB
 ---
 
@@ -124,4 +127,16 @@ Approved on 2026-12-13 by the project owner:
 
 ## Outcome
 
-Pending.
+| Item | Pull request | Merge commit | Result |
+|---|---|---|---|
+| Plan and approval | #19 | `382185b` | Merged by the owner's instruction on 2026-12-14 |
+| TB-CAND-01, TB-CAND-02 | #20 | `ebf50d0` | Merged by the owner's instruction on 2026-12-14 |
+
+  - **TB-CAND-01.** `scripts/TrxEvidence.psm1` is the one TRX and benchmark-sample check for both
+    CI scripts. `scripts/tests/Test-TrxEvidence.ps1` (17 cases) runs first in `verify-ci.ps1`.
+  - **TB-CAND-02.** `BenchmarkCommandLine` holds the unchanged CLI guards; eight new tests take the
+    benchmark suite from 12 to 20 and the default gate from 86 to 94 tests.
+  - **Hosted CI on #20.** Run 49168420809: evidence tests 17/17; framework 29/29, Screenplay 34/34,
+    BDD 10/10, native 1/1, benchmarks 20/20; WinAppDriver BDD 10/10.
+  - **Main CI at `ebf50d0`.** Run 49241849727 passed both jobs: evidence tests 17/17, the default gate 94 tests (benchmarks 20/20), WinAppDriver BDD 10/10.
+  - Evidence: [implementation log](../implementation-logs/2026-12-13_tb-cand-01-02-negative-controls.md).
