@@ -1,15 +1,15 @@
 ---
 version: 1
 created: 2026-12-13T21:38Z
-updated: 2026-12-13T21:39Z
+updated: 2026-12-13T21:47Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-CAND-01, TB-CAND-02
-status: approved
+status: in-progress
 approved: "2026-12-13"
 approved-by: project owner
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 

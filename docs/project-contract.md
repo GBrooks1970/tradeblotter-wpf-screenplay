@@ -20,9 +20,10 @@ The application and probe builds do not run desktop automation.
 ## Complete Windows CI gate
 
 Run `./scripts/verify-ci.ps1` from PowerShell 7 with an available Windows desktop.
-This includes the six non-UI gates above, builds all ten projects and executes
+It first runs `scripts/tests/Test-TrxEvidence.ps1`, the negative controls for its TRX and
+benchmark-sample checks (`scripts/TrxEvidence.psm1`). It then includes the six non-UI gates above, builds all ten projects and executes
 29 framework tests, 34 Screenplay tests, 10 BDD scenarios and the explicit native
-smoke test plus 12 benchmark tests sequentially. It requires exact executed/passed counts, writes five
+smoke test plus 20 benchmark tests sequentially. It requires exact executed/passed counts, writes five
 TRX reports and rejects remaining SUT processes. The gate then executes native FlaUI
 benchmark observations and explicit mock/unavailable reporting. Update its expected counts when
 adding tests. The workflow runs this gate on pushes and pull requests; see

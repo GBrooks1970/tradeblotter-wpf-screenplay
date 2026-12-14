@@ -5,28 +5,13 @@ using TradeBlotter.Benchmarks;
 
 try
 {
-    var values = new Dictionary<string, string>(StringComparer.Ordinal);
-    foreach (var arg in args)
-    {
-        var parts = arg.Split('=', 2);
-        if (parts.Length != 2 || !new[] { "--drivers", "--sut", "--output", "--repetitions", "--lookups", "--warmups", "--revision", "--allow-unavailable" }.Contains(parts[0]) || !values.TryAdd(parts[0], parts[1]))
-            throw new ArgumentException($"Unknown, duplicate or malformed argument: {arg}");
-    }
-    string Get(string key, string fallback) => values.GetValueOrDefault(key, fallback);
-    var names = Get("--drivers", "flaui,winappdriver,ranorex").Split(',');
-    if (names.Distinct().Count() != names.Length) throw new ArgumentException("Duplicate drivers are not allowed.");
-    var engines = names.Select(EngineCatalog.Resolve).ToArray();
-    var sut = Path.GetFullPath(Get("--sut", "src/TradeBlotter.Sut/bin/Release/net9.0-windows/TradeBlotter.Sut.exe"));
-    if (!File.Exists(sut)) throw new FileNotFoundException("Build the SUT before benchmarking.", sut);
-    var options = new BenchmarkOptions(int.Parse(Get("--repetitions", "3")), int.Parse(Get("--lookups", "20")), int.Parse(Get("--warmups", "1")));
-    options.Validate();
-    var allowUnavailable = bool.Parse(Get("--allow-unavailable", "false"));
-    var output = Path.GetFullPath(Get("--output", $"TestResults/benchmarks/{Guid.NewGuid():N}"));
-    if (Directory.Exists(output)) throw new IOException("Output directory already exists; refusing to overwrite benchmark evidence.");
+    var command = BenchmarkCommandLine.Parse(args);
+    var (names, engines, sut, options, allowUnavailable, output) =
+        (command.Drivers, command.Engines, command.Sut, command.Options, command.AllowUnavailable, command.Output);
     Directory.CreateDirectory(output);
     var metadata = new
     {
-        SchemaVersion = 1, StartedUtc = DateTimeOffset.UtcNow, Revision = Get("--revision", "UNKNOWN"),
+        SchemaVersion = 1, StartedUtc = DateTimeOffset.UtcNow, Revision = command.Revision,
         OS = RuntimeInformation.OSDescription, Runtime = RuntimeInformation.FrameworkDescription,
         Architecture = RuntimeInformation.ProcessArchitecture.ToString(), Environment.ProcessorCount,
         Environment.UserInteractive, ImageVersion = Environment.GetEnvironmentVariable("ImageVersion"),

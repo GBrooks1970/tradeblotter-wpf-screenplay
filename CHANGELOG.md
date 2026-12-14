@@ -7,6 +7,11 @@ been published in this record.
 
 ### Added
 
+- TB-CAND-01 and TB-CAND-02 (P-15 negative controls): one shared TRX and benchmark-sample
+  check (`scripts/TrxEvidence.psm1`) with a clear failure for each bad input, 17 script-level
+  negative controls run first by `verify-ci.ps1`, and eight benchmark tests for the empty-sample
+  exit code and the CLI guards. The default gate is now 94 tests.
+
 - TB-08A: benchmark runner with native FlaUI/WinAppDriver routes, explicit
   in-memory mock, unavailable native Ranorex records, CSV/Markdown reports and
   environment/SUT provenance. Twelve harness tests extend the default gate to
