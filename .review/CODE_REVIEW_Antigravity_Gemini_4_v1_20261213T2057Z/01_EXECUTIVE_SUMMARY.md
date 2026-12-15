@@ -50,7 +50,7 @@ However, the project's parked status since September 2026 has allowed **serious 
 
 - **Outstanding SUT learning guide:** [src/TradeBlotter.Sut/README.md](src/TradeBlotter.Sut/README.md) (lines 1-239) explains WPF code-behind, `ObservableCollection` vs `INotifyPropertyChanged`, modal `ShowDialog` flow, Mermaid sequence/state diagrams, UIA automation IDs, and explicit design boundaries (such as the unvalidated zero/negative limit price and editable grid).
 - **Clear real-world UIA/Appium troubleshooting lessons:** [winappdriver-parity.md](docs/winappdriver-parity.md) (lines 54-70) and [windows-ci.md](docs/windows-ci.md) (lines 47-50) document concrete desktop automation pitfalls (desktop-wide UIA hangs, console occlusion, Selenium Name-to-CSS rewriting, WinAppDriver relative XPath `RuntimeId` anchoring, and WPF logical ComboBox selection).
-- **Gaps for learners to watch out for:** Inline locators inside Screenplay tasks, `ValidationMessage(expected)` baking assertions into locators, and broken `D:/` absolute links in historical walkthroughs slightly dilute its value as a copy-paste reference template.
+- **Gaps for learners to watch out for:** Inline locators inside Screenplay tasks, `ValidationMessage(expected)` baking assertions into locators, and broken Windows drive-letter absolute links in historical walkthroughs slightly dilute its value as a copy-paste reference template.
 
 ---
 
@@ -86,8 +86,10 @@ Because this review ran unattended, the following decisions are recorded for own
 - **Q1 (Licence):** Which open-source licence (for example, MIT or Apache-2.0) should be committed to a root `LICENSE` file for this public repository?
 - **Q2 (Security maintenance while parked):** Should dependency remediation (`tools/winappdriver` npm advisories + transitive `System.Text.Json` NuGet advisories) and a scheduled CI security audit be authorised now while `TB-08B` remains parked?
 - **Q3 (SUT limit-price validation):** Should `OrderEntryDialog.xaml.cs` be updated to reject zero/negative limit prices, or remain intentionally permissive as a documented pedagogical fixture defect?
-- **Q4 (Historical walkthrough links):** Should the broken `D:/` absolute links in the two historical walkthroughs be preserved verbatim under immutability rules, or repaired in a documented maintenance PR?
+- **Q4 (Historical walkthrough links):** Should the broken Windows drive-letter absolute links in the two historical walkthroughs be preserved verbatim under immutability rules, or repaired in a documented maintenance PR?
 - **Q5 (TB-08B Ranorex target strategy):** When a licensed Ranorex SDK becomes available, should `TradeBlotter.Framework.Abstractions` multi-target `.NET Framework` and `.NET 9`, or isolate Ranorex behind an out-of-process bridge?
+
+> **Repair note (2026-12-14, owner-authorised via XPS-01 T0-A):** Reworded two literal drive-letter tokens in Pedagogical Value and Q4 so the portfolio public-export guard passes without altering review findings.
 
 ---
 
