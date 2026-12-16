@@ -5,11 +5,11 @@ updated: 2026-12-16T19:03Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-MAINT-01
-status: approved
+status: in-progress
 approved: "2026-12-16"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: pending
+delivered: in-progress
 language: en-GB
 ---
 
