@@ -8,8 +8,8 @@
 
 # TradeBlotter.WPF — Backlog
 
-**Version:** 15 — TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`); TB-08B and the project stay parked pending licensed Ranorex. Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
-**Last Updated:** 2026-12-14
+**Version:** 16 — `TB-MAINT-01` opened on 2026-12-16 under the owner-approved [maintenance plan](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) (`XPS-01 v1` Tranche 1); `TB-08B` and the project stay parked pending licensed Ranorex. Version 15: TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`). Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
+**Last Updated:** 2026-12-16
 **Based on:** [`project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md`](../../project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md) and [`portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md`](../../portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md)
 
 This backlog tracks the architecture, test automation harness, Screenplay pattern implementation, multi-driver abstraction, and CI delivery for the TradeBlotter.WPF desktop automation project.
@@ -303,6 +303,16 @@ Without a robust driver abstraction layer, test step definitions directly couple
 ---
 
 ## Candidates
+
+#### TB-MAINT-01: MIT licence, security advisories, weekly dependency audit, teardown races and verdict gates — Score: 21
+
+**Status:** READY TO START (approved 2026-12-16 by Gary Brooks under [plan v1](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) and portfolio umbrella `XPS-01 v1` Tranche 1; `TB-08B` stays parked).
+
+**Priority Score:** Security Impact (9) + Breakage Probability (6) + Maintenance Burden (6) = **21 points**
+
+Bounded Tranche 1 maintenance slice covering root MIT `LICENSE`, remediation of the 18 live npm advisories in `tools/winappdriver` and 2 High transitive NuGet advisories on `System.Text.Json`, a weekly scheduled dependency-audit workflow with Node 24-compatible SHA-pinned GitHub Actions, teardown and process-discovery race fixes (including the hosted `Win32Exception (ReadProcessMemory)` flake observed on PR #22), residual verdict-gate hardening (`Assert-BenchmarkSamples` for `flaui`, NUnit `TestCategory` filters, `git status` exit-code guard), and documentation/backlog reconciliation.
+
+---
 
 Added on 2026-12-13 from P-15 batch 2: the portfolio
 [verdict-script survey](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_VERDICT_SCRIPT_NEGATIVE_CONTROLS_SURVEY_2026-12-12.md),
