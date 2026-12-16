@@ -118,3 +118,11 @@ See [order-cancellation BDD](docs/order-cancellation-bdd.md) for TB-05 selection
 See [price-ticker BDD](docs/price-ticker-bdd.md) for TB-06 deterministic cycles and bounded observation polling.
 
 See [WinAppDriver parity](docs/winappdriver-parity.md) for the optional Appium-backed driver and its hosted acceptance gate.
+
+## Licence
+
+Source code in this repository is licensed under the [MIT License](LICENSE).
+This licence covers the original code and documentation authored here; it does
+not grant rights to external Microsoft binaries (such as Microsoft WinAppDriver
+1.2.1) or commercial third-party SDKs (such as Ranorex), which remain subject
+to their respective terms.
