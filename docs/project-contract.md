@@ -8,26 +8,42 @@ Run from this repository root on Windows with the .NET 9 SDK:
 dotnet build src/TradeBlotter.Sut/TradeBlotter.Sut.csproj --configuration Release
 dotnet build probes/TradeBlotter.Probe/TradeBlotter.Probe.csproj --configuration Release
 dotnet build src/TradeBlotter.Framework/TradeBlotter.Framework.csproj --configuration Release
-dotnet test tests/TradeBlotter.Framework.Tests/TradeBlotter.Framework.Tests.csproj --configuration Release --filter FullyQualifiedName~DriverTests
+dotnet test tests/TradeBlotter.Framework.Tests/TradeBlotter.Framework.Tests.csproj --configuration Release --filter TestCategory=Unit
 dotnet build src/TradeBlotter.Screenplay/TradeBlotter.Screenplay.csproj --configuration Release
-dotnet test tests/TradeBlotter.Screenplay.Tests/TradeBlotter.Screenplay.Tests.csproj --configuration Release
+dotnet test tests/TradeBlotter.Screenplay.Tests/TradeBlotter.Screenplay.Tests.csproj --configuration Release --filter TestCategory=Unit
 ```
 
-All six non-UI commands must succeed. The framework tests use in-memory desktop elements
-and include a reflection check that exported signatures contain no FlaUI types.
-The application and probe builds do not run desktop automation.
+All six non-UI commands must succeed. The framework unit tests (`DriverTests` and
+`WinAppDriverTests`, both decorated with `[Category("Unit")]` and still matched
+by legacy `--filter FullyQualifiedName~DriverTests`) use in-memory desktop
+elements and include a reflection check that exported signatures contain no FlaUI
+types. The application and probe builds do not run desktop automation.
 
 ## Complete Windows CI gate
 
 Run `./scripts/verify-ci.ps1` from PowerShell 7 with an available Windows desktop.
-It first runs `scripts/tests/Test-TrxEvidence.ps1`, the negative controls for its TRX and
-benchmark-sample checks (`scripts/TrxEvidence.psm1`). It then includes the six non-UI gates above, builds all ten projects and executes
-29 framework tests, 34 Screenplay tests, 10 BDD scenarios and the explicit native
-smoke test plus 20 benchmark tests sequentially. It requires exact executed/passed counts, writes five
-TRX reports and rejects remaining SUT processes. The gate then executes native FlaUI
-benchmark observations and explicit mock/unavailable reporting. Update its expected counts when
+It first runs `scripts/tests/Test-TrxEvidence.ps1` (18 negative controls for
+`scripts/TrxEvidence.psm1`) and `scripts/tests/Test-DependencyAudit.ps1` (16
+negative controls for `scripts/DependencyAudit.psm1`). It then includes the six
+non-UI gates above, builds all ten projects and executes 35 framework unit tests
+(`TestCategory=Unit`), 34 Screenplay unit tests (`TestCategory=Unit`), 10 BDD
+scenarios (`FullyQualifiedName~TradeBlotter.Specs.Features.`), 1 explicit native
+smoke test (`TestCategory=NativeSmoke`) and 20 benchmark tests
+(`TestCategory=Benchmarks`) sequentially (100 tests total). It requires exact
+executed/passed counts, writes five TRX reports and rejects remaining SUT
+processes. The gate then executes native FlaUI benchmark observations and
+explicit mock/unavailable reporting, verifying via `Assert-BenchmarkSamples` that
+`flaui` records three measured `PASS` samples. Update its expected counts when
 adding tests. The workflow runs this gate on pushes and pull requests; see
 [Windows CI](windows-ci.md) for permissions, timeouts and hosted evidence.
+
+## Weekly dependency audit
+
+Run `pwsh -NoProfile -File scripts/invoke-dependency-audit.ps1 -Stack npm` and
+`pwsh -NoProfile -File scripts/invoke-dependency-audit.ps1 -Stack nuget` to
+reproduce the read-only weekly [dependency-audit workflow](../.github/workflows/dependency-audit.yml)
+against `.github/dependency-audit-policy.json` (`blockAtOrAbove: "high"`,
+`maximumExceptionDays: 14`).
 
 ## Desktop BDD acceptance gate
 
@@ -47,7 +63,7 @@ The optional native integration test requires a Windows desktop and a built SUT:
 
 ```powershell
 $env:TRADEBLOTTER_SUT = Join-Path (Get-Location) 'src/TradeBlotter.Sut/bin/Release/net9.0-windows/TradeBlotter.Sut.exe'
-dotnet test tests/TradeBlotter.Framework.Tests/TradeBlotter.Framework.Tests.csproj --configuration Release --filter FullyQualifiedName~DesktopSmokeTests
+dotnet test tests/TradeBlotter.Framework.Tests/TradeBlotter.Framework.Tests.csproj --configuration Release --filter TestCategory=NativeSmoke
 ```
 
 This explicitly selected test launches and closes its own application. Run it when

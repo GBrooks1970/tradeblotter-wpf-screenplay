@@ -59,9 +59,11 @@ log](../../docs/implementation-logs/2026-09-28_tb01-tb08a-delivery-and-parking.m
 On Windows with .NET 9 run all six non-UI Release commands in the
 [contract](../../docs/project-contract.md). Scan live documents for placeholders. Leave the
 SUT and interactive probe stopped for local documentation checks. Inspect both hosted jobs.
-Require `scripts/verify-ci.ps1` and five fresh TRX reports (29 framework, 34 Screenplay, 10
-BDD, one native, 20 benchmark tests), native evidence, cleanup and the separate ten-scenario
-[WinAppDriver comparison](../../docs/winappdriver-parity.md). Label measured, simulated and
+Require `scripts/verify-ci.ps1` (including `Test-TrxEvidence.ps1` and
+`Test-DependencyAudit.ps1`), five fresh TRX reports (35 framework, 34 Screenplay, 10
+BDD, one native, 20 benchmark tests), verified FlaUI benchmark samples, native evidence,
+cleanup, the weekly [dependency audit](../../.github/workflows/dependency-audit.yml), and
+the separate ten-scenario [WinAppDriver comparison](../../docs/winappdriver-parity.md). Label measured, simulated and
 unavailable results separately.
 
 Name expected counts, a failing control, recovery, evidence locations and

@@ -53,10 +53,11 @@ From the repository root on a Windows desktop:
 dotnet test tests/TradeBlotter.Specs/TradeBlotter.Specs.csproj --configuration Release --filter FullyQualifiedName~DeterministicPriceTicker --logger "console;verbosity=normal"
 ```
 
-The complete PowerShell 7 gate, `./scripts/verify-ci.ps1`, now requires **61 tests**:
-16 framework, 34 Screenplay, 10 real-WPF BDD examples and 1 native smoke test.
-The BDD total comprises four placement, four cancellation and two ticker examples.
-Run desktop tests sequentially with no manually launched SUT.
+At the TB-06 baseline, the complete PowerShell 7 gate (`./scripts/verify-ci.ps1`)
+required **61 tests**: 16 framework, 34 Screenplay, 10 real-WPF BDD examples and
+1 native smoke test. See the [project contract](project-contract.md) for current
+gate totals. The BDD total comprises four placement, four cancellation and two
+ticker examples. Run desktop tests sequentially with no manually launched SUT.
 
 ## Evidence boundaries
 

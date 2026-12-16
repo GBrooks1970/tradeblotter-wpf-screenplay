@@ -1,7 +1,7 @@
 ---
 version: 1
 created: 2026-12-15T20:16Z
-updated: 2026-12-16T19:03Z
+updated: 2026-12-16T19:40Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-MAINT-01
@@ -582,6 +582,12 @@ Approved on 2026-12-16 by Gary Brooks (project owner):
 
   - **Scope:** `TB-MAINT-01 v1` as written, with `D-TB-1 (a)` through `D-TB-4 (a)` and inherited decisions `D1`, `D2`, `D3`, `D6`, `A7.1`, `A7.2` and `A7.3`. `TB-08B` and the project remain parked after delivery.
   - **Merge authority:** Owner (`Gary Brooks`). Agent opens the PR and verifies green hosted CI; owner decides every merge.
+
+### Owner addendum (2026-12-16)
+
+During dependency remediation, `appium-windows-driver@6.3.1` (the final release, now deprecated upstream in favour of `appium-wincore-driver`) was found to ship `bundleDependencies` containing `shell-quote@1.10.0` (`GHSA-pqg4-j6r4-53mv`, critical) and `follow-redirects@1.16.1` (`GHSA-mrwp-f3q8-3g9p`, high) inside its published tarball (`inBundle: true`), which npm `overrides` cannot replace. All 28 non-bundled npm advisories and both NuGet advisories were remediated to zero. On 2026-12-16, Gary Brooks authorised the following addendum:
+
+> A1: (Recommended) Approve 14-day policy exceptions (expires 2026-12-29) for the 2 bundled advisories inside deprecated loopback-only appium-windows-driver@6.3.1 (still blocking all non-bundled npm and NuGet advisories), log follow-up TB-07B to migrate/retire appium-windows-driver, and complete the TB-MAINT-01 PR now
 
 ## Outcome
 
