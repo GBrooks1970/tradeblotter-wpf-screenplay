@@ -62,22 +62,63 @@ internal sealed class NativeSession : IDesktopSession
         disposed = true;
         try
         {
-            if (!app.HasExited)
-            {
-                using var process = Process.GetProcessById(app.ProcessId);
-                process.CloseMainWindow();
-                if (!process.WaitForExit((int)options.ShutdownTimeout.TotalMilliseconds))
-                {
-                    process.Kill(entireProcessTree: true);
-                    if (!process.WaitForExit((int)options.ShutdownTimeout.TotalMilliseconds))
-                        throw new TimeoutException($"Application {app.ProcessId} did not exit after termination.");
-                }
-            }
+            TerminateProcess(app.ProcessId, () => app.HasExited, id => new ProcessShutdownHandle(Process.GetProcessById(id)), options.ShutdownTimeout);
         }
         finally
         {
             try { app.Dispose(); }
             finally { automation.Dispose(); }
+        }
+    }
+
+    internal interface IShutdownProcess : IDisposable
+    {
+        bool HasExited { get; }
+        bool CloseMainWindow();
+        void Kill(bool entireProcessTree);
+        bool WaitForExit(int milliseconds);
+    }
+
+    private sealed class ProcessShutdownHandle(Process process) : IShutdownProcess
+    {
+        public bool HasExited => process.HasExited;
+        public bool CloseMainWindow() => process.CloseMainWindow();
+        public void Kill(bool entireProcessTree) => process.Kill(entireProcessTree);
+        public bool WaitForExit(int milliseconds) => process.WaitForExit(milliseconds);
+        public void Dispose() => process.Dispose();
+    }
+
+    internal static void TerminateProcess(
+        int processId,
+        Func<bool> hasExited,
+        Func<int, IShutdownProcess> getProcessById,
+        TimeSpan shutdownTimeout)
+    {
+        bool alreadyExited;
+        try { alreadyExited = hasExited(); }
+        catch (InvalidOperationException) { return; }
+        if (alreadyExited) return;
+
+        IShutdownProcess process;
+        try { process = getProcessById(processId); }
+        catch (ArgumentException) { return; }
+
+        using (process)
+        {
+            var timeoutMs = (int)shutdownTimeout.TotalMilliseconds;
+            try
+            {
+                if (process.HasExited) return;
+                process.CloseMainWindow();
+                if (process.WaitForExit(timeoutMs)) return;
+                process.Kill(entireProcessTree: true);
+                if (!process.WaitForExit(timeoutMs))
+                    throw new TimeoutException($"Application {processId} did not exit after termination.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Process exited concurrently between checks.
+            }
         }
     }
 }

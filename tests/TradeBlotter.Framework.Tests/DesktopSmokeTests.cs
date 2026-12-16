@@ -5,9 +5,12 @@ using TradeBlotter.Framework.FlaUI;
 
 namespace TradeBlotter.Framework.Tests;
 
+[Category("NativeSmoke")]
+[Explicit("Requires a Windows desktop and TRADEBLOTTER_SUT pointing to the built executable.")]
 public class DesktopSmokeTests
 {
-    [Test, Explicit("Requires a Windows desktop and TRADEBLOTTER_SUT pointing to the built executable.")]
+    [Test]
+    [Category("NativeSmoke")]
     public void LaunchLocateTypeSwitchAndCloseRealApplication()
     {
         var path = Environment.GetEnvironmentVariable("TRADEBLOTTER_SUT");

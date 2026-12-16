@@ -54,6 +54,7 @@ try {
         @{ Label = 'samples: header only';                   Content = $header; Error = '^flaui benchmark: expected 3 measured PASS samples, found 0 \(' }
         @{ Label = 'samples: two rows';                      Content = ($header, ($row -f 1), ($row -f 2)) -join "`n"; Error = '^flaui benchmark: expected 3 measured PASS samples, found 2 \(' }
         @{ Label = 'samples: missing status column';         Content = ('engine,mode,iteration,phase', 'flaui,Native,1,measured') -join "`n"; Error = "^flaui benchmark: samples\.csv lacks column 'status' \(" }
+        @{ Label = 'samples: flaui UNAVAILABLE rejected';    Content = ($header, 'flaui,Native,UNAVAILABLE,0,measured,2026-12-16T00:00:00.0000000+00:00,,,,unavailable', 'ranorex-mock,Mock,MOCK,1,measured,2026-12-16T00:00:00.0000000+00:00,,,,', 'ranorex,Native,UNAVAILABLE,0,measured,2026-12-16T00:00:00.0000000+00:00,,,,') -join "`n"; Error = '^flaui benchmark: expected 3 measured PASS samples, found 0 \(' }
     )
     foreach ($case in $csvCases) {
         $path = New-Evidence "case$((++$i)).csv" $case.Content

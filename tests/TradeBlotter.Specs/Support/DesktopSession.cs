@@ -34,11 +34,24 @@ public sealed class DesktopSession
 
     public void Stop()
     {
-        if (driver is null) return;
-        using var process = driver.ProcessId is int id ? Process.GetProcessById(id) : null;
-        try { driver.Dispose(); }
-        finally { driver = null; }
-        Assert.That(process is null || process.HasExited, Is.True, "Scenario must leave no owned SUT process.");
+        var owned = driver;
+        driver = null;
+        if (owned is null) return;
+        using var process = owned.ProcessId is int id ? TryGetProcessById(id) : null;
+        try
+        {
+            owned.Dispose();
+        }
+        finally
+        {
+            Assert.That(process is null || process.HasExited, Is.True, "Scenario must leave no owned SUT process.");
+        }
+    }
+
+    private static Process? TryGetProcessById(int id)
+    {
+        try { return Process.GetProcessById(id); }
+        catch (ArgumentException) { return null; }
     }
 }
 

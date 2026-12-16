@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
@@ -70,24 +71,104 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
         }
     }
 
+    internal const int ErrorPartialCopy = 299;
+
+    internal interface IProcessCandidate : IDisposable
+    {
+        bool HasExited { get; }
+        string? MainModuleFileName { get; }
+    }
+
+    private sealed class ProcessCandidate(Process process) : IProcessCandidate
+    {
+        public Process Process => process;
+        public bool HasExited => process.HasExited;
+        public string? MainModuleFileName => process.MainModule?.FileName;
+        public void Dispose() => process.Dispose();
+    }
+
     private static Process? FindApplication(string executable)
     {
-        Process? found = null;
-        foreach (var candidate in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(executable)))
+        var match = FindMatchingProcess(
+            executable,
+            () => Process.GetProcessesByName(Path.GetFileNameWithoutExtension(executable))
+                .Select(p => new ProcessCandidate(p)).ToArray(),
+            TimeSpan.FromSeconds(2),
+            TimeSpan.FromMilliseconds(50));
+        return match?.Process;
+    }
+
+    internal static T? FindMatchingProcess<T>(
+        string executable,
+        Func<IReadOnlyList<T>> getCandidates,
+        TimeSpan retryBudget,
+        TimeSpan retryInterval,
+        Action<TimeSpan>? sleep = null) where T : class, IProcessCandidate
+    {
+        var watch = Stopwatch.StartNew();
+        while (true)
         {
-            bool matches;
-            try { matches = string.Equals(candidate.MainModule?.FileName, executable, StringComparison.OrdinalIgnoreCase); }
-            catch { candidate.Dispose(); throw; }
-            if (!matches) { candidate.Dispose(); continue; }
-            if (found is not null)
+            var candidates = getCandidates();
+            T? found = null;
+            var keepFound = false;
+            var retryTransient = false;
+            Win32Exception? transientError = null;
+            try
             {
-                candidate.Dispose();
-                found.Dispose();
-                throw new InvalidOperationException("Application ownership is ambiguous; run desktop suites serially.");
+                foreach (var candidate in candidates)
+                {
+                    if (IsExited(candidate)) continue;
+                    string? fileName;
+                    try
+                    {
+                        fileName = candidate.MainModuleFileName;
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        continue;
+                    }
+                    catch (Win32Exception ex)
+                    {
+                        if (IsExited(candidate)) continue;
+                        if (ex.NativeErrorCode == ErrorPartialCopy && watch.Elapsed < retryBudget)
+                        {
+                            retryTransient = true;
+                            transientError = ex;
+                            break;
+                        }
+                        throw;
+                    }
+                    if (!string.Equals(fileName, executable, StringComparison.OrdinalIgnoreCase)) continue;
+                    if (found is not null)
+                        throw new InvalidOperationException("Application ownership is ambiguous; run desktop suites serially.");
+                    found = candidate;
+                }
+                if (!retryTransient)
+                {
+                    keepFound = true;
+                    return found;
+                }
             }
-            found = candidate;
+            finally
+            {
+                foreach (var candidate in candidates)
+                {
+                    if (!keepFound || !ReferenceEquals(candidate, found))
+                        candidate.Dispose();
+                }
+            }
+
+            var remaining = retryBudget - watch.Elapsed;
+            if (remaining <= TimeSpan.Zero) throw transientError!;
+            var delay = remaining < retryInterval ? remaining : retryInterval;
+            if (delay > TimeSpan.Zero) (sleep ?? Thread.Sleep)(delay);
         }
-        return found;
+    }
+
+    private static bool IsExited(IProcessCandidate candidate)
+    {
+        try { return candidate.HasExited; }
+        catch (InvalidOperationException) { return true; }
     }
 
     private WindowsDriver Live

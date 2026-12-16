@@ -18,7 +18,9 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'SUT build failed.' }
     $revision = & git rev-parse HEAD
     if ($LASTEXITCODE -ne 0) { throw 'Cannot capture Git revision.' }
-    if (& git status --porcelain --untracked-files=normal) { $revision += '-dirty' }
+    $dirty = & git status --porcelain --untracked-files=normal
+    if ($LASTEXITCODE -ne 0) { throw 'Cannot check Git working tree status.' }
+    if ($dirty) { $revision += '-dirty' }
     if (-not $Output) { $Output = Join-Path $repo "TestResults/benchmarks/$([Guid]::NewGuid().ToString('N'))" }
     & dotnet run --project tools/TradeBlotter.Benchmarks --configuration Release -- "--drivers=$($Drivers -join ',')" "--repetitions=$Repetitions" "--lookups=$Lookups" "--warmups=$Warmups" "--output=$Output" "--revision=$revision" "--allow-unavailable=$($AllowUnavailable.IsPresent.ToString().ToLowerInvariant())"
     if ($LASTEXITCODE -ne 0) { throw "Benchmark reported errors or unavailable engines (exit $LASTEXITCODE). See $Output." }
