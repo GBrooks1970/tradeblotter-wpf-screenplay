@@ -224,6 +224,61 @@ public class DriverTests
         }
     }
 
+    [Test]
+    public void NativeSessionTerminateIgnoresProcessThatExitsBeforeLookup()
+    {
+        Assert.DoesNotThrow(() => NativeSession.TerminateProcess(
+            processId: 4242,
+            hasExited: () => false,
+            getProcessById: _ => throw new ArgumentException("Process with an Id of 4242 is not running."),
+            shutdownTimeout: TimeSpan.FromMilliseconds(50)));
+    }
+
+    [Test]
+    public void NativeSessionTerminateHandlesConcurrentExitAndPropagatesTimeout()
+    {
+        var exitedConcurrently = new FakeShutdownProcess
+        {
+            HasExited = false,
+            OnCloseMainWindow = () => throw new InvalidOperationException("Process has exited.")
+        };
+        Assert.DoesNotThrow(() => NativeSession.TerminateProcess(
+            processId: 4243,
+            hasExited: () => false,
+            getProcessById: _ => exitedConcurrently,
+            shutdownTimeout: TimeSpan.FromMilliseconds(50)));
+        Assert.That(exitedConcurrently.Disposed, Is.True);
+
+        var hung = new FakeShutdownProcess { HasExited = false, WaitReturns = false };
+        Assert.Throws<TimeoutException>(() => NativeSession.TerminateProcess(
+            processId: 4244,
+            hasExited: () => false,
+            getProcessById: _ => hung,
+            shutdownTimeout: TimeSpan.FromMilliseconds(50)));
+        Assert.Multiple(() =>
+        {
+            Assert.That(hung.Killed, Is.True);
+            Assert.That(hung.Disposed, Is.True);
+        });
+    }
+
+    private sealed class FakeShutdownProcess : NativeSession.IShutdownProcess
+    {
+        public bool HasExited { get; init; }
+        public bool WaitReturns { get; init; }
+        public Action? OnCloseMainWindow { get; init; }
+        public bool Killed { get; private set; }
+        public bool Disposed { get; private set; }
+        public bool CloseMainWindow()
+        {
+            OnCloseMainWindow?.Invoke();
+            return true;
+        }
+        public void Kill(bool entireProcessTree) => Killed = true;
+        public bool WaitForExit(int milliseconds) => WaitReturns;
+        public void Dispose() => Disposed = true;
+    }
+
     private sealed class MemorySession : IDesktopSession
     {
         public int ProcessId => 123;

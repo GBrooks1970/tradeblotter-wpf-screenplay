@@ -79,6 +79,8 @@ finally {
         } catch { $cleanupErrors += $_ }
         finally { $process.Dispose() }
     }
+    $remaining = @(Get-Process -Name TradeBlotter.Sut -ErrorAction SilentlyContinue)
+    if ($remaining.Count -ne 0) { $cleanupErrors += "SUT processes remain after tests: $($remaining.Id -join ', ')" }
     $env:TRADEBLOTTER_DRIVER = $oldDriver
     $env:APPIUM_HOME = $oldHome
     $env:TRADEBLOTTER_DIAGNOSTICS_DIRECTORY = $oldDiagnostics
