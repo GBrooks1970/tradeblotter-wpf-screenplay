@@ -6,6 +6,7 @@ using TradeBlotter.Framework.WinAppDriver;
 namespace TradeBlotter.Framework.Tests;
 
 [TestFixture]
+[NUnit.Framework.Category("Unit")]
 public sealed class WinAppDriverTests
 {
     [Test, Combinatorial]

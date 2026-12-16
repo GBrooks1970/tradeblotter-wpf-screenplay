@@ -4,6 +4,7 @@ using TradeBlotter.Framework.FlaUI;
 
 namespace TradeBlotter.Framework.Tests;
 
+[Category("Unit")]
 public class DriverTests
 {
     private static DriverOptions Fast => new()

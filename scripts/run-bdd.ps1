@@ -56,7 +56,7 @@ try {
         $proxy = Start-Owned (Get-Command node).Source @(('"' + $appium + '"'),'--address','127.0.0.1','--port','4723','--base-path','/') 'appium'
         Wait-Server $proxy 'http://127.0.0.1:4723/status'
     }
-    & dotnet test tests/TradeBlotter.Specs/TradeBlotter.Specs.csproj --configuration Release --filter 'FullyQualifiedName~TradeBlotter.Specs.Features' --results-directory $run --logger 'trx;LogFileName=bdd.trx' --logger 'console;verbosity=normal' --blame-hang-timeout 90s --blame-hang-dump-type none
+    & dotnet test tests/TradeBlotter.Specs/TradeBlotter.Specs.csproj --configuration Release --filter 'FullyQualifiedName~TradeBlotter.Specs.Features.' --results-directory $run --logger 'trx;LogFileName=bdd.trx' --logger 'console;verbosity=normal' --blame-hang-timeout 90s --blame-hang-dump-type none
     if ($LASTEXITCODE -ne 0) { throw "BDD failed for $Driver. See $run." }
     Assert-TrxCounts -Path "$run/bdd.trx" -Name 'bdd' -Expected 10
     Write-Host "VERIFIED ${Driver}: 10/10 unchanged BDD scenarios passed."
