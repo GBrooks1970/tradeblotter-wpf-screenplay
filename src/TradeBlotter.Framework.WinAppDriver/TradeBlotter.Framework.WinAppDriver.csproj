@@ -6,6 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Appium.WebDriver" Version="9.0.0" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
     <ProjectReference Include="../TradeBlotter.Framework/TradeBlotter.Framework.csproj" />
+    <InternalsVisibleTo Include="TradeBlotter.Framework.Tests" />
   </ItemGroup>
 </Project>

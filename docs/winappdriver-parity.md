@@ -11,7 +11,7 @@ flowchart LR
     I --> F[FlaUI UIA3]
     I --> W[WinAppDriverAdapter]
     W --> C[Appium .NET 9.0.0]
-    C --> A[Appium 3.7.0 / Windows driver 6.3.0]
+    C --> A[Appium 3.9.1 / Windows driver 6.3.1]
     A --> M[Microsoft WinAppDriver 1.2.1]
     F --> U[Owned WPF SUT]
     M --> U
@@ -40,8 +40,9 @@ npm ci --ignore-scripts --prefix tools/winappdriver
 Run desktop suites sequentially. The script refuses occupied ports, starts its
 own WinAppDriver on `127.0.0.1:4724` and Appium on `127.0.0.1:4723`, registers the
 locked local Windows driver in a fresh isolated Appium home, and waits for both
-status endpoints. It always stops its owned process trees, including on failure.
-It never attaches to or kills an existing automation server.
+status endpoints. It always stops its owned process trees, including on failure, and verifies that
+no `TradeBlotter.Sut` process remains. It never attaches to or kills an existing
+automation server.
 
 Each scenario asks WinAppDriver to launch its SUT using the standard `app`
 capability. The adapter rejects an existing exact-path instance, tracks the newly
@@ -80,16 +81,25 @@ or self-hosted environments, verifies the Microsoft MSI SHA-256 and signature,
 installs it, and enables Developer Mode only on that disposable machine.
 MSI SHA-256: `A76A8F4E44B29BAD331ACF6B6C248FCC65324F502F28826AD2ACD5F3C80857FE`.
 
-NuGet and npm direct versions are pinned. The npm lockfile includes a `morgan`
-1.12.0 override to resolve the upstream log-forging advisory; `npm audit` reports
-zero vulnerabilities on 2026-09-21. The proxy only listens on loopback.
+NuGet and npm direct versions are pinned (`Appium.WebDriver 9.0.0` with a direct
+`System.Text.Json 10.0.16` pin in `TradeBlotter.Framework.WinAppDriver.csproj`;
+`appium 3.9.1` and `appium-windows-driver 6.3.1` with targeted overrides in
+`tools/winappdriver/package.json`). A weekly [dependency-audit workflow](../.github/workflows/dependency-audit.yml)
+audits both stacks against `.github/dependency-audit-policy.json` (`blockAtOrAbove: "high"`),
+blocking all NuGet and non-bundled npm advisories. Because upstream
+`appium-windows-driver@6.3.1` is deprecated and ships `bundleDependencies`
+(`inBundle: true`), two owner-approved 14-day policy exceptions (expiring
+`2026-12-29`) cover its bundled `shell-quote` and `follow-redirects` advisories
+while follow-up item `TB-07B` tracks migration or retirement of the legacy proxy.
+The proxy only listens on loopback.
 
 Each BDD invocation produces a new ignored `TestResults/<driver>/<run-id>/`
 directory. Exactly ten discovered, executed and passed scenarios are required;
 skips or missing reports fail the gate. CI retains TRX and server logs for seven
 days, including per-session UI trees and screenshots captured before teardown.
-The default FlaUI gate also executes thirteen non-UI WinAppDriver endpoint
-and lifecycle cases, bringing its total to 74 tests.
+At the historical TB-07 baseline, the default FlaUI gate executed thirteen non-UI
+WinAppDriver endpoint and lifecycle cases, bringing its total to 74 tests; see the
+[project contract](project-contract.md) for current gate totals.
 
 Hosted acceptance passed on 2026-09-21 at commit
 `154486b6375f356cc964c0f4e22cc19cab5d6bb1` in both

@@ -118,7 +118,9 @@ sequenceDiagram
 Quantity must parse as an integer greater than zero. For `LIMIT`, price parsing
 tries invariant culture first, then the current culture; it checks parseability,
 not positivity. A numeric zero or negative limit price is not rejected by the
-current handler. For `MARKET`, the price field is disabled and the handler uses
+current handler; this permissive behaviour is retained intentionally as a
+documented pedagogical fixture defect (owner decision A7.1). For `MARKET`, the
+price field is disabled and the handler uses
 the fixed mock price `1.0842` for **every symbol**, independently of the ticker.
 
 Every submitted order is `BUY`, starts `PENDING`, and has `FilledQuantity = 0`.

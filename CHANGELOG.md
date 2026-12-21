@@ -7,6 +7,21 @@ been published in this record.
 
 ### Added
 
+- TB-MAINT-01 (Tranche 1 maintenance): root MIT `LICENSE` and README third-party boundary notice;
+  direct `System.Text.Json 10.0.16` NuGet pin (0 NuGet advisories across all 10 projects);
+  `tools/winappdriver` refresh (`appium 3.9.1`, `appium-windows-driver 6.3.1`, 7 targeted overrides
+  eliminating all 28 non-bundled npm advisories) with two owner-approved 14-day policy exceptions
+  (expiring `2026-12-29`) for upstream-deprecated bundled advisories tracked in `TB-07B`; weekly
+  `.github/workflows/dependency-audit.yml` with `.github/dependency-audit-policy.json`,
+  `scripts/DependencyAudit.psm1`, `scripts/invoke-dependency-audit.ps1`, 16 negative controls in
+  `scripts/tests/Test-DependencyAudit.ps1`, and Node 24-compatible SHA-pinned GitHub Actions;
+  teardown and process-discovery race fixes in `DesktopSession`, `NativeSession`,
+  `WinAppDriverAdapter` (handle-leak fix and bounded `ERROR_PARTIAL_COPY` retry) and `run-bdd.ps1`
+  with 6 new unit tests (framework unit suite `29 -> 35`, default CI gate `94 -> 100`); residual
+  verdict-gate hardening (`Assert-BenchmarkSamples` for `flaui`, `Test-TrxEvidence.ps1` 18th case,
+  explicit NUnit `TestCategory` filters, `git status` exit-code guard in `run-benchmarks.ps1`); and
+  documentation/backlog reconciliation (Backlog v16, recording owner decision A7.1).
+
 - TB-CAND-01 and TB-CAND-02 (P-15 negative controls): one shared TRX and benchmark-sample
   check (`scripts/TrxEvidence.psm1`) with a clear failure for each bad input, 17 script-level
   negative controls run first by `verify-ci.ps1`, and eight benchmark tests for the empty-sample

@@ -20,7 +20,8 @@ and the distinction between unattended desktop testing and headless rendering.
 
 ## Data flow and assertions
 
-The scenario hook is the sole driver composition boundary and selects FlaUI.
+The scenario hook is the sole driver composition boundary and selects the driver
+via `TRADEBLOTTER_DRIVER` (`flaui` by default, or `winappdriver`).
 Step definitions call `TommyTrader` tasks and `AdamAuditor` questions; they contain
 no native UI calls. `PlaceOrder` opens the form, selects symbol/type through the
 vendor-neutral `Select` operation, enters raw values and submits. Invalid input

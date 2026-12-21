@@ -4,6 +4,7 @@ using TradeBlotter.Framework.Abstractions;
 
 namespace TradeBlotter.Benchmarks.Tests;
 
+[Category("Benchmarks")]
 public class BenchmarkTests
 {
     [Test]
