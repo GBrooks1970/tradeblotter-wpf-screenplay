@@ -8,8 +8,8 @@
 
 # TradeBlotter.WPF — Backlog
 
-**Version:** 16 — `TB-MAINT-01` delivered on 2026-12-16 under the owner-approved [maintenance plan](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) (`XPS-01 v1` Tranche 1, with owner addendum A1 opening `TB-07B` to migrate/retire deprecated `appium-windows-driver`); `TB-08B` and the project stay parked pending licensed Ranorex. Version 15: TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`). Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
-**Last Updated:** 2026-12-16
+**Version:** 17 — `TB-MAINT-01` merged on `main` on 2026-12-21 ([PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23), `a528f4c`, `Windows desktop CI` run `50840724682` green); `TB-07B` stays open (`READY TO START`, 14-day bundled `appium-windows-driver@6.3.1` policy exceptions expire `2026-12-29`); `TB-08B` and the project stay parked pending licensed Ranorex. Version 16: `TB-MAINT-01` delivered on 2026-12-16 under the owner-approved [maintenance plan](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) (`XPS-01 v1` Tranche 1, with owner addendum A1 opening `TB-07B`). Version 15: TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`). Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
+**Last Updated:** 2026-12-21
 **Based on:** [`project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md`](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md) and [`portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md`](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md)
 
 This backlog tracks the architecture, test automation harness, Screenplay pattern implementation, multi-driver abstraction, and CI delivery for the TradeBlotter.WPF desktop automation project.
@@ -306,7 +306,7 @@ Without a robust driver abstraction layer, test step definitions directly couple
 
 #### TB-MAINT-01: MIT licence, security advisories, weekly dependency audit, teardown races and verdict gates — Score: 21
 
-**Status:** COMPLETE (delivered 2026-12-16 under owner-approved [plan v1](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) and owner addendum A1; awaiting owner merge; `TB-08B` stays parked). Evidence: [implementation log](implementation-logs/2026-12-16_tb-maint-01-licence-security-teardown-and-gates.md).
+**Status:** COMPLETE (merged 2026-12-21 in [PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23) at `a528f4c`, `Windows desktop CI` run [`50840724682`](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/50840724682) green; delivered under owner-approved [plan v1](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) and owner addendum A1; `TB-07B` open until `2026-12-29` exception expiry; `TB-08B` stays parked). Evidence: [implementation log](implementation-logs/2026-12-16_tb-maint-01-licence-security-teardown-and-gates.md).
 
 **Priority Score:** Security Impact (9) + Breakage Probability (6) + Maintenance Burden (6) = **21 points**
 

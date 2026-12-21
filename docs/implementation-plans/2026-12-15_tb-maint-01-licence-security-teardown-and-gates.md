@@ -1,15 +1,18 @@
 ---
 version: 1
 created: 2026-12-15T20:16Z
-updated: 2026-12-16T19:40Z
+updated: 2026-12-21T16:33Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-MAINT-01
-status: in-progress
+status: implemented
 approved: "2026-12-16"
 approved-by: Gary Brooks
 merge-authority: owner
-delivered: in-progress
+delivered: "2026-12-21"
+delivered-by: Antigravity under Gary Brooks authority
+pull-request: https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23
+merge-commit: a528f4c0a28a66e49e56309d6b3a354e26d3435f
 language: en-GB
 ---
 
@@ -591,5 +594,10 @@ During dependency remediation, `appium-windows-driver@6.3.1` (the final release,
 
 ## Outcome
 
-Pending delivery. Append actual changes, verification counts, PRs, merge commits,
-deviations, handover link and any remaining work here after verified integration.
+Delivered and verified on 2026-12-21:
+
+  - **Merged PR:** [PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23) merged to `main` by owner Gary Brooks at `a528f4c0a28a66e49e56309d6b3a354e26d3435f` (`a528f4c`).
+  - **Exact-merge `main` CI:** `Windows desktop CI` run [`50840724682`](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/50840724682) passed (`Build and verify WPF desktop: success`, `WinAppDriver BDD parity: success`).
+  - **Verification counts:** `100` default gate tests (`35` framework unit, `34` screenplay unit, `10` FlaUI BDD, `1` desktop smoke, `20` benchmark) + `10` WinAppDriver BDD parity scenarios + `18` `Test-TrxEvidence.ps1` negative controls; `0` NuGet advisories; `0` non-bundled npm advisories; root MIT `LICENSE` added; weekly `.github/workflows/dependency-audit.yml` added.
+  - **Approved addendum `A1` and remaining follow-up:** Two 14-day policy exceptions (`expiresOn: 2026-12-29`) remain active in `.github/dependency-audit-policy.json` for upstream-deprecated `appium-windows-driver@6.3.1` bundled advisories (`GHSA-pqg4-j6r4-53mv`, `GHSA-mrwp-f3q8-3g9p`), tracked by open item `TB-07B`. `TB-08B` remains parked pending a licensed Ranorex SDK.
+  - **Delivery records:** [`docs/implementation-logs/2026-12-16_tb-maint-01-licence-security-teardown-and-gates.md`](../implementation-logs/2026-12-16_tb-maint-01-licence-security-teardown-and-gates.md) and paired portfolio handover `v3` in `test-automation-portfolio/session-notes/`.
