@@ -9,7 +9,7 @@ comparison. Stage A does not close the original native Ranorex requirement.
 flowchart TD
     CLI[run-benchmarks.ps1] --> R[Benchmark runner]
     R --> F[FlaUI native]
-    R --> W[WinAppDriver native]
+    R --> W[WinCore native]
     R --> M[Explicit ranorex-mock fixture]
     R --> U[ranorex: UNAVAILABLE until TB-08B]
     F --> S[Owned WPF process]
@@ -28,16 +28,16 @@ SUT instances and run desktop automation sequentially.
 ./scripts/run-benchmarks.ps1 -Drivers flaui,ranorex-mock,ranorex -AllowUnavailable
 
 # Require all requested native engines; missing prerequisites fail with a report.
-./scripts/run-benchmarks.ps1 -Drivers flaui,winappdriver,ranorex
+./scripts/run-benchmarks.ps1 -Drivers flaui,wincore,ranorex
 
-# With the documented WinAppDriver prerequisites, own the servers, pass BDD,
-# then measure both native adapters before the finally block stops the servers.
-./scripts/run-bdd.ps1 -Driver winappdriver -Benchmark
+# With the documented WinCore prerequisites, own the server, pass BDD, then
+# measure both native adapters before the finally block stops the server.
+./scripts/run-bdd.ps1 -Driver wincore -Benchmark
 ```
 
-WinAppDriver provisioning is documented in [protocol parity](winappdriver-parity.md).
-The standalone benchmark command only uses already running loopback servers;
-it never stops servers it did not start. The BDD wrapper owns its servers.
+WinCore provisioning is documented in [protocol parity](wincore-parity.md).
+The standalone benchmark command only uses an already running loopback server;
+it never stops a server it did not start. The BDD wrapper owns its server.
 
 Optional `-Repetitions` (default 3), `-Lookups` (20) and `-Warmups` (1) configure
 the same operation sequence for each engine. Each warmup and measured repetition
@@ -56,7 +56,7 @@ cleanup failures invalidate that engine's summary and fail the command.
 The ordinary SUT ticker remains enabled. Engines run in selected order, on an
 uncontrolled desktop. These are descriptive observations, not statistically
 controlled rankings. Do not compare different machines, runner images, executable
-hashes or settings as if they were paired measurements. The WinAppDriver job
+hashes or settings as if they were paired measurements. The WinCore job
 measures both native adapters sequentially on the same runner; the separate
 default gate and local runs are different environments. No three-driver
 performance claim exists.
@@ -79,14 +79,14 @@ run BDD or acquire a licence. Its timing and memory fields are blank, even thoug
 the runner exercises the same reporting path. It is never an automatic fallback.
 
 `ranorex` always records `UNAVAILABLE` until Stage B supplies a native adapter.
-Missing WinAppDriver status endpoints also produce `UNAVAILABLE`; an execution
+A missing Appium status endpoint for WinCore also produces `UNAVAILABLE`; an execution
 failure after availability checking is an `ERROR`, never a mock result. The CLI
 returns 0 for success, 1 for execution/configuration errors, and 2 for unavailable
 engines. `-AllowUnavailable` permits only the unavailable state; errors still fail.
 The PowerShell wrapper throws for non-zero CLI results, retaining the reports.
 
-The default CI gate runs 12 harness tests plus the existing 74 tests, followed by
-FlaUI/mock/unavailable observations. The WinAppDriver job runs the same ten BDD
+The default CI gate runs 20 harness tests within its 98 tests, followed by
+FlaUI/mock/unavailable observations. The WinCore job runs the same ten BDD
 scenarios and then both native adapters, mock and unavailable observations.
 Both jobs retain reports as artifacts.
 
@@ -100,6 +100,9 @@ runtime compatibility with the supplied SDK before choosing shared targeting or
 an out-of-process bridge; neither design is claimed implemented here.
 
 ## Stage A acceptance: 2026-09-21
+
+This section is history. Its second engine was WinAppDriver, which TB-07B replaced
+with WinCore in December 2026. Do not read its figures as WinCore results.
 
 PR #12 merged implementation `9acd5b2` as
 `0f09e209c1e75d571e53d92abb5aba96858028fe`. Both pre-merge runs

@@ -1,7 +1,7 @@
 ---
 version: 1
 created: 2026-12-24T19:53Z
-updated: 2026-12-24T20:01Z
+updated: 2026-12-24T20:17Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-07B
@@ -159,4 +159,24 @@ It does not cover any merge.
 
 ## Outcome
 
-In progress.
+In progress. Steps 1 to 5 are done in draft
+[PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25). Step 6 waits for the
+owner's merge decision.
+
+  - **Parity:** 10 of 10 on WinCore at `d27c692`, with three measured samples
+    ([run 51658926255](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/51658926255)). The first run failed 0 of 10
+    ([51658396798](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/51658396798)).
+  - **Default gate:** 98 of 98, with FlaUI unchanged. Both audit stacks pass with no exceptions.
+  - **Controls:** the old lockfile without exceptions fails the audit (exit 1); the old driver name is
+    rejected; the wrong combo-box option fails the hosted job
+    ([51659493339](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/51659493339)) and was reverted.
+  - **Scope:** no change to features, steps, Screenplay code, the FlaUI adapter or the SUT.
+
+**Adapter findings the design did not foresee.** All stay inside the adapter.
+
+  - WinCore lists every titled window on the desktop and its id search skips the window itself, so
+    window switching is limited to the owned process and matches a window by its own properties.
+  - WinCore's XPath covers the raw tree, so results are limited to the control view.
+  - The combo box is confirmed through its reported selected text, not `SelectionItem.IsSelected` or
+    `Value`. It reads the same UI Automation selection and does not depend on the list staying open.
+  - The `RuntimeId` anchor is kept. Removing it was optional and was not tried.

@@ -38,3 +38,13 @@ Implementation commits `67ce217`, `4f90572`, `154486b`, `9acd5b2`; merged accept
 `45e7933`. See [protocol parity](../winappdriver-parity.md),
 [benchmark definitions and acceptance](../benchmark-harness.md) and
 [backlog Risk #8](../backlog.md).
+
+## Addendum, 2026-12-24 (TB-07B)
+
+The second engine is now Appium WinCore, not WinAppDriver. Upstream deprecated the
+Appium Windows proxy, whose bundled packages carried advisories that could not be
+overridden, and Microsoft no longer maintains WinAppDriver. The decision above
+stands: the adapter was replaced behind the same boundary, and the ten shared
+scenarios, Screenplay code and FlaUI default did not change. One owned loopback
+server replaces two. References to WinAppDriver above describe the original
+delivery. See [WinCore parity](../wincore-parity.md).

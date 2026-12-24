@@ -14,7 +14,7 @@ dotnet test tests/TradeBlotter.Screenplay.Tests/TradeBlotter.Screenplay.Tests.cs
 ```
 
 All six non-UI commands must succeed. The framework unit tests (`DriverTests` and
-`WinAppDriverTests`, both decorated with `[Category("Unit")]` and still matched
+`WinCoreDriverTests`, both decorated with `[Category("Unit")]` and still matched
 by legacy `--filter FullyQualifiedName~DriverTests`) use in-memory desktop
 elements and include a reflection check that exported signatures contain no FlaUI
 types. The application and probe builds do not run desktop automation.
@@ -25,11 +25,11 @@ Run `./scripts/verify-ci.ps1` from PowerShell 7 with an available Windows deskto
 It first runs `scripts/tests/Test-TrxEvidence.ps1` (18 negative controls for
 `scripts/TrxEvidence.psm1`) and `scripts/tests/Test-DependencyAudit.ps1` (16
 negative controls for `scripts/DependencyAudit.psm1`). It then includes the six
-non-UI gates above, builds all ten projects and executes 35 framework unit tests
+non-UI gates above, builds all ten projects and executes 33 framework unit tests
 (`TestCategory=Unit`), 34 Screenplay unit tests (`TestCategory=Unit`), 10 BDD
 scenarios (`FullyQualifiedName~TradeBlotter.Specs.Features.`), 1 explicit native
 smoke test (`TestCategory=NativeSmoke`) and 20 benchmark tests
-(`TestCategory=Benchmarks`) sequentially (100 tests total). It requires exact
+(`TestCategory=Benchmarks`) sequentially (98 tests total). It requires exact
 executed/passed counts, writes five TRX reports and rejects remaining SUT
 processes. The gate then executes native FlaUI benchmark observations and
 explicit mock/unavailable reporting, verifying via `Assert-BenchmarkSamples` that
@@ -95,6 +95,6 @@ the interactive probe as part of documentation-only validation.
 - Report actual test counts, commands and results. Never describe planned adapters,
   BDD scenarios or benchmarks as delivered functionality.
 
-## WinAppDriver parity gate (TB-07)
+## WinCore parity gate (TB-07, TB-07B)
 
-Driver changes also require "./scripts/run-bdd.ps1 --driver=winappdriver" on a prepared Windows desktop. The separate hosted parity job provisions its disposable runner and executes the same ten BDD scenarios. See [setup and evidence](winappdriver-parity.md). Local validation may use FlaUI when Developer Mode is unavailable; hosted parity must still pass before accepting a driver change. TB-07 acceptance is recorded in the linked evidence.
+Driver changes also require "./scripts/run-bdd.ps1 --driver=wincore" on a prepared Windows desktop. The separate hosted parity job provisions its disposable runner and executes the same ten BDD scenarios. See [setup and evidence](wincore-parity.md). Local validation may use FlaUI when the desktop cannot be given over to a test run; hosted parity must still pass before accepting a driver change. Acceptance is recorded in the linked evidence.

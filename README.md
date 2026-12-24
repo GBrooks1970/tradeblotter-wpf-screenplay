@@ -2,7 +2,7 @@
 
 A C#/.NET 9 Windows desktop automation project built around a WPF trading blotter.
 The repository contains the subject under test (SUT), a FlaUI.UIA3 feasibility
-probe, a vendor-neutral driver contract with tested FlaUI and WinAppDriver adapters, and a
+probe, a vendor-neutral driver contract with tested FlaUI and Appium WinCore adapters, and a
 Screenplay core with trading and read-only auditing actors, and four Reqnroll
 order-placement scenarios plus four cancellation/state examples and two ticker examples. A Windows CI workflow runs the complete verification
 gate; [hosted acceptance evidence](docs/windows-ci.md) tracks TB-04 completion.
@@ -13,7 +13,7 @@ support, illustrated with Mermaid diagrams and a guided exercise.
 
 ## Development Workflow
 
-Backlog v16 parks TB-08B until a licensed Ranorex SDK is available and the owner resumes work.
+Backlog v18 parks TB-08B until a licensed Ranorex SDK is available and the owner resumes work.
 Preserve the driver boundary and the historical implementation logs.
 
   - **What is authoritative now?** Read the [backlog](docs/backlog.md),
@@ -58,9 +58,9 @@ On Windows with .NET 9 run all six non-UI Release commands in the
 interactive probe stopped for local documentation checks. Inspect both hosted jobs in
 [CI](.github/workflows/ci.yml) and the weekly [dependency audit](.github/workflows/dependency-audit.yml).
 Require `scripts/verify-ci.ps1` (including `Test-TrxEvidence.ps1` and `Test-DependencyAudit.ps1`)
-and five fresh TRX reports (35 framework, 34 Screenplay, 10 BDD, one
+and five fresh TRX reports (33 framework, 34 Screenplay, 10 BDD, one
 native, 20 benchmark tests), verified FlaUI benchmark samples, native evidence, cleanup and the separate ten-scenario
-[WinAppDriver comparison](docs/winappdriver-parity.md). Label measured, simulated and
+[WinCore comparison](docs/wincore-parity.md). Label measured, simulated and
 unavailable results separately.
 
 ## Prerequisites and build
@@ -109,9 +109,9 @@ See [Screenplay core and actor roles](docs/screenplay-core.md) for TB-02 usage.
 See [order-placement BDD](docs/order-placement-bdd.md) for the four real-desktop scenarios and run command.
 
 Run `./scripts/verify-ci.ps1` in PowerShell 7 on a Windows desktop to reproduce
-the CI gate: the TRX and dependency-audit evidence tests, ten builds and 100 tests with TRX output and exact-count checks,
+the CI gate: the TRX and dependency-audit evidence tests, ten builds and 98 tests with TRX output and exact-count checks,
 followed by verified FlaUI benchmark observations (3 measured PASS samples) and explicit mock/unavailable records.
-A separate weekly [dependency-audit workflow](.github/workflows/dependency-audit.yml) audits `tools/winappdriver` npm packages and all ten `.NET` projects against `.github/dependency-audit-policy.json`.
+A separate weekly [dependency-audit workflow](.github/workflows/dependency-audit.yml) audits `tools/wincore` npm packages and all ten `.NET` projects against `.github/dependency-audit-policy.json`.
 
 See [benchmark harness and staged Ranorex delivery](docs/benchmark-harness.md)
 for TB-08A commands, measurement definitions and the remaining TB-08B prerequisite.
@@ -120,12 +120,12 @@ See [order-cancellation BDD](docs/order-cancellation-bdd.md) for TB-05 selection
 
 See [price-ticker BDD](docs/price-ticker-bdd.md) for TB-06 deterministic cycles and bounded observation polling.
 
-See [WinAppDriver parity](docs/winappdriver-parity.md) for the optional Appium-backed driver and its hosted acceptance gate.
+See [WinCore parity](docs/wincore-parity.md) for the optional Appium-backed driver and its hosted acceptance gate.
 
 ## Licence
 
 Source code in this repository is licensed under the [MIT License](LICENSE).
 This licence covers the original code and documentation authored here; it does
-not grant rights to external Microsoft binaries (such as Microsoft WinAppDriver
-1.2.1) or commercial third-party SDKs (such as Ranorex), which remain subject
+not grant rights to third-party packages (such as Appium and
+`appium-wincore-driver`) or commercial third-party SDKs (such as Ranorex), which remain subject
 to their respective terms.

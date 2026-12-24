@@ -7,7 +7,7 @@ actions to commit SHAs, and limits each job to 15 minutes. Superseded runs of th
 same event/ref are cancelled. `ci.yml` has no schedule; a separate read-only
 [dependency-audit workflow](../.github/workflows/dependency-audit.yml) runs
 weekly (Mondays 06:00 UTC), on manual dispatch and on dependency/audit pull
-requests across npm (`tools/winappdriver`) and NuGet (all ten `.csproj` files).
+requests across npm (`tools/wincore`) and NuGet (all ten `.csproj` files).
 Both workflows pin Node 24-compatible GitHub Actions by commit SHA.
 
 Run the same gate locally in PowerShell 7 on Windows with .NET 9:
@@ -20,7 +20,7 @@ The [script](../scripts/verify-ci.ps1) first runs `scripts/tests/Test-TrxEvidenc
 (18 negative controls) and `scripts/tests/Test-DependencyAudit.ps1` (16 negative
 controls) before any build. It then restores and builds all ten projects and
 executes five suites sequentially using explicit category/namespace selectors:
-35 framework unit tests (`TestCategory=Unit`), 34 Screenplay unit tests
+33 framework unit tests (`TestCategory=Unit`), 34 Screenplay unit tests
 (`TestCategory=Unit`), 10 real-WPF Reqnroll examples
 (`FullyQualifiedName~TradeBlotter.Specs.Features.`), 1 explicit native smoke test
 (`TestCategory=NativeSmoke`) and 20 benchmark tests (`TestCategory=Benchmarks`).
@@ -33,7 +33,7 @@ count mismatch. `verify-ci.ps1` also calls `Assert-BenchmarkSamples` to confirm
 `flaui` produces three measured `PASS` benchmark samples even when
 `-AllowUnavailable` excuses native Ranorex, and `run-bdd.ps1` enforces the same
 TRX, benchmark-sample and post-run `TradeBlotter.Sut` orphan checks for the
-WinAppDriver job. Each test execution has a 90-second inactivity timeout and
+WinCore job. Each test execution has a 90-second inactivity timeout and
 retains the blame sequence on a hang. Update the expected counts deliberately
 when adding tests. Native desktop suites must not run concurrently with other UI
 automation.
@@ -66,8 +66,8 @@ for the uploaded-evidence mechanism. Action refs were resolved from the official
 
 The first full local run stalled while discovering the order-entry window. Temporary tracing isolated the stall to modal lookup; the adapter scanned all desktop descendants. Window discovery now starts with top-level windows belonging to the SUT and searches only their descendants for owned dialogs. AutomationId/name lookup avoids unrelated application providers; desktop-root XPath expressions retain their existing semantics. Diagnostic tracing was removed after investigation.
 
-The current 100-test gate includes TB-05 cancellation, TB-06 ticker, TB-07 lifecycle, TB-08A harness coverage, TB-CAND-02 benchmark controls and TB-MAINT-01 teardown/process-discovery controls.
-It also produces [benchmark observations](benchmark-harness.md); the WinAppDriver job does so after BDD parity. The evidence below
+The current 98-test gate includes TB-05 cancellation, TB-06 ticker, TB-07 lifecycle (now on WinCore, TB-07B), TB-08A harness coverage, TB-CAND-02 benchmark controls and TB-MAINT-01 teardown/process-discovery controls.
+It also produces [benchmark observations](benchmark-harness.md); the WinCore job does so after BDD parity. The evidence below
 is the historical 36-test TB-04 acceptance baseline.
 
 ## Acceptance evidence
@@ -107,4 +107,4 @@ desktop stalls were diagnosed and their owned SUT processes stopped; none are
 represented as passes. Hosted acceptance currently concerns this PR branch and
 its merge previews; a default-branch run will follow the user's merge.
 
-A separate [WinAppDriver parity job](winappdriver-parity.md) runs the unchanged ten BDD scenarios on another disposable runner.
+A separate [WinCore parity job](wincore-parity.md) runs the unchanged ten BDD scenarios on another disposable runner.

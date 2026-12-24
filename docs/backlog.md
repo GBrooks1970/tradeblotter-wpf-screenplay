@@ -8,8 +8,8 @@
 
 # TradeBlotter.WPF — Backlog
 
-**Version:** 17 — `TB-MAINT-01` merged on `main` on 2026-12-21 ([PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23), `a528f4c`, `Windows desktop CI` run `50840724682` green); `TB-07B` stays open (`READY TO START`, 14-day bundled `appium-windows-driver@6.3.1` policy exceptions expire `2026-12-29`); `TB-08B` and the project stay parked pending licensed Ranorex. Version 16: `TB-MAINT-01` delivered on 2026-12-16 under the owner-approved [maintenance plan](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) (`XPS-01 v1` Tranche 1, with owner addendum A1 opening `TB-07B`). Version 15: TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`). Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
-**Last Updated:** 2026-12-21
+**Version:** 18 — `TB-07B` is in progress ([PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25), owner-approved [plan](implementation-plans/2026-12-24_tb-07b-wincore-migration.md)): the second driver lane moves to Appium WinCore and both audit exceptions are removed. `TB-08B` stays parked. Version 17: `TB-MAINT-01` merged on `main` on 2026-12-21 ([PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23), `a528f4c`, `Windows desktop CI` run `50840724682` green); `TB-07B` stays open (`READY TO START`, 14-day bundled `appium-windows-driver@6.3.1` policy exceptions expire `2026-12-29`); `TB-08B` and the project stay parked pending licensed Ranorex. Version 16: `TB-MAINT-01` delivered on 2026-12-16 under the owner-approved [maintenance plan](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) (`XPS-01 v1` Tranche 1, with owner addendum A1 opening `TB-07B`). Version 15: TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`). Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
+**Last Updated:** 2026-12-24
 **Based on:** [`project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md`](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md) and [`portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md`](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md)
 
 This backlog tracks the architecture, test automation harness, Screenplay pattern implementation, multi-driver abstraction, and CI delivery for the TradeBlotter.WPF desktop automation project.
@@ -314,7 +314,7 @@ Bounded Tranche 1 maintenance slice delivering root MIT `LICENSE`, direct `Syste
 
 #### TB-07B: Migrate or retire deprecated `appium-windows-driver` proxy — Score: 15
 
-**Status:** READY TO START (logged 2026-12-16 under owner addendum A1 to `TB-MAINT-01 v1`; policy exceptions in `.github/dependency-audit-policy.json` expire `2026-12-29`).
+**Status:** IN PROGRESS (logged 2026-12-16 under owner addendum A1 to `TB-MAINT-01 v1`; migration to WinCore approved by the owner on 2026-12-24 under [plan v1](implementation-plans/2026-12-24_tb-07b-wincore-migration.md), draft [PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25)).
 
 **Priority Score:** Security Impact (6) + Breakage Probability (5) + Maintenance Burden (4) = **15 points**
 

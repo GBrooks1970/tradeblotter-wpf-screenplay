@@ -5,6 +5,15 @@ been published in this record.
 
 ## Unreleased
 
+### Changed
+
+- TB-07B: the optional second driver lane moves from the deprecated `appium-windows-driver` and
+  Microsoft WinAppDriver 1.2.1 to `appium-wincore-driver 6.2.5` on `appium 4.1.0`. The driver name,
+  adapter, tools folder and CI job are now `wincore`. Both dependency-audit exceptions and all seven
+  npm overrides are removed, as is `scripts/setup-winappdriver-ci.ps1`. Window switching is limited
+  to windows the owned application process owns. Four cases for the removed second endpoint go and
+  two session-option tests are added (framework unit suite `35 -> 33`, default CI gate `100 -> 98`).
+
 ### Added
 
 - TB-MAINT-01 (Tranche 1 maintenance): root MIT `LICENSE` and README third-party boundary notice;
