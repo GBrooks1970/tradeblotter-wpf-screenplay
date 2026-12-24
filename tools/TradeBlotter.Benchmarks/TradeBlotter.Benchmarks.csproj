@@ -7,6 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/TradeBlotter.Framework/TradeBlotter.Framework.csproj" />
-    <ProjectReference Include="../../src/TradeBlotter.Framework.WinAppDriver/TradeBlotter.Framework.WinAppDriver.csproj" />
+    <ProjectReference Include="../../src/TradeBlotter.Framework.WinCore/TradeBlotter.Framework.WinCore.csproj" />
   </ItemGroup>
 </Project>

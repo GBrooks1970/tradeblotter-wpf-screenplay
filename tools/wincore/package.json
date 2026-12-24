@@ -1,0 +1,14 @@
+{
+  "name": "tradeblotter-wincore-parity",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Pinned Appium server and WinCore driver for the optional second-engine parity gate",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0",
+    "npm": ">=10"
+  },
+  "dependencies": {
+    "appium": "4.1.0",
+    "appium-wincore-driver": "6.2.5"
+  }
+}

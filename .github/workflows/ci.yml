@@ -43,8 +43,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  winappdriver:
-    name: WinAppDriver BDD parity
+  wincore:
+    name: WinCore BDD parity
     runs-on: windows-latest
     timeout-minutes: 15
     defaults:
@@ -63,19 +63,17 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '24'
-      - name: Install pinned protocol proxy
-        run: npm ci --ignore-scripts --prefix tools/winappdriver
-      - name: Provision disposable Windows runner
-        run: ./scripts/setup-winappdriver-ci.ps1
-      - name: Execute unchanged BDD suite through WinAppDriver
-        run: ./scripts/run-bdd.ps1 -Driver winappdriver -Benchmark
+      - name: Install pinned Appium server and WinCore driver
+        run: npm ci --ignore-scripts --prefix tools/wincore
+      - name: Execute unchanged BDD suite through WinCore
+        run: ./scripts/run-bdd.ps1 -Driver wincore -Benchmark
       - name: Retain parity evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: winappdriver-results-${{ github.run_id }}-${{ github.run_attempt }}
+          name: wincore-results-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            TestResults/winappdriver/
-            !TestResults/winappdriver/**/appium-home/**
+            TestResults/wincore/
+            !TestResults/wincore/**/appium-home/**
           if-no-files-found: warn
           retention-days: 7

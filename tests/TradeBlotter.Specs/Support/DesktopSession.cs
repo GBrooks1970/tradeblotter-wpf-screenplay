@@ -3,7 +3,7 @@ using NUnit.Framework;
 using Reqnroll;
 using TradeBlotter.Framework.Abstractions;
 using TradeBlotter.Framework.FlaUI;
-using TradeBlotter.Framework.WinAppDriver;
+using TradeBlotter.Framework.WinCore;
 using TradeBlotter.Screenplay;
 using TradeBlotter.Screenplay.Tasks;
 
@@ -23,8 +23,8 @@ public sealed class DesktopSession
         driver = (Environment.GetEnvironmentVariable("TRADEBLOTTER_DRIVER") ?? "flaui") switch
         {
             "flaui" => new FlaUiDriverAdapter(),
-            "winappdriver" => new WinAppDriverAdapter(),
-            var value => throw new ArgumentException($"Unknown desktop driver '{value}'. Use flaui or winappdriver.")
+            "wincore" => new WinCoreDriverAdapter(),
+            var value => throw new ArgumentException($"Unknown desktop driver '{value}'. Use flaui or wincore.")
         };
         Trader = TradingActors.TommyTrader(driver);
         Auditor = TradingActors.AdamAuditor(driver);
