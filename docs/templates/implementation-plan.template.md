@@ -60,10 +60,10 @@ On Windows with .NET 9 run all six non-UI Release commands in the
 [contract](../../docs/project-contract.md). Scan live documents for placeholders. Leave the
 SUT and interactive probe stopped for local documentation checks. Inspect both hosted jobs.
 Require `scripts/verify-ci.ps1` (including `Test-TrxEvidence.ps1` and
-`Test-DependencyAudit.ps1`), five fresh TRX reports (35 framework, 34 Screenplay, 10
+`Test-DependencyAudit.ps1`), five fresh TRX reports (33 framework, 34 Screenplay, 10
 BDD, one native, 20 benchmark tests), verified FlaUI benchmark samples, native evidence,
 cleanup, the weekly [dependency audit](../../.github/workflows/dependency-audit.yml), and
-the separate ten-scenario [WinAppDriver comparison](../../docs/winappdriver-parity.md). Label measured, simulated and
+the separate ten-scenario [WinCore comparison](../../docs/wincore-parity.md). Label measured, simulated and
 unavailable results separately.
 
 Name expected counts, a failing control, recovery, evidence locations and

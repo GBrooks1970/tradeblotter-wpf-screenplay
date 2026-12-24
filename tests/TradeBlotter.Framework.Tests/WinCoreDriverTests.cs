@@ -1,29 +1,50 @@
 using System.ComponentModel;
 using NUnit.Framework;
 using TradeBlotter.Framework.Abstractions;
-using TradeBlotter.Framework.WinAppDriver;
+using TradeBlotter.Framework.WinCore;
 
 namespace TradeBlotter.Framework.Tests;
 
 [TestFixture]
 [NUnit.Framework.Category("Unit")]
-public sealed class WinAppDriverTests
+public sealed class WinCoreDriverTests
 {
-    [Test, Combinatorial]
+    [Test]
     public void RejectsNonLocalEndpoints(
-        [Values("https://127.0.0.1:4723", "http://example.com:4723", "http://user:secret@127.0.0.1:4723", "not-a-url")] string endpoint,
-        [Values(true, false)] bool proxy)
+        [Values("https://127.0.0.1:4723", "http://example.com:4723", "http://user:secret@127.0.0.1:4723", "not-a-url")] string endpoint)
     {
         Assert.Throws<ArgumentException>(() =>
         {
-            using var driver = proxy ? new WinAppDriverAdapter(serverUrl: endpoint) : new WinAppDriverAdapter(wadUrl: endpoint);
+            using var driver = new WinCoreDriverAdapter(endpoint);
+        });
+    }
+
+    [Test]
+    public void SessionTargetsWinCoreWithoutASecondServer()
+    {
+        var capabilities = WinCoreDriverAdapter.SessionOptions(@"C:\app\TradeBlotter.Sut.exe", "").ToCapabilities();
+        Assert.Multiple(() =>
+        {
+            Assert.That(capabilities.GetCapability("appium:automationName"), Is.EqualTo("Wincore"));
+            Assert.That(capabilities.HasCapability("appium:wadUrl"), Is.False);
+        });
+    }
+
+    [Test]
+    public void SessionLaunchesTheRequestedApplicationWithItsArguments()
+    {
+        var capabilities = WinCoreDriverAdapter.SessionOptions(@"C:\app\TradeBlotter.Sut.exe", "--demo").ToCapabilities();
+        Assert.Multiple(() =>
+        {
+            Assert.That(capabilities.GetCapability("appium:app"), Is.EqualTo(@"C:\app\TradeBlotter.Sut.exe"));
+            Assert.That(capabilities.GetCapability("appium:appArguments"), Is.EqualTo("--demo"));
         });
     }
 
     [Test]
     public void CloseAndDisposeAreIdempotentWithoutASession()
     {
-        var driver = new WinAppDriverAdapter();
+        var driver = new WinCoreDriverAdapter();
         driver.Close();
         driver.Close();
         driver.Dispose();
@@ -34,14 +55,14 @@ public sealed class WinAppDriverTests
     [Test]
     public void FindBeforeLaunchFailsWithoutConnecting()
     {
-        using var driver = new WinAppDriverAdapter();
+        using var driver = new WinCoreDriverAdapter();
         Assert.Throws<InvalidOperationException>(() => driver.Find(By.AutomationId("missing")));
     }
 
     [Test]
     public void MissingExecutableDoesNotCreateAProcess()
     {
-        using var driver = new WinAppDriverAdapter();
+        using var driver = new WinCoreDriverAdapter();
         Assert.Throws<FileNotFoundException>(() => driver.Launch(Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".exe")));
         Assert.That(driver.ProcessId, Is.Null);
     }
@@ -50,7 +71,7 @@ public sealed class WinAppDriverTests
     public void ExistingApplicationIsNeverAdoptedOrClosed()
     {
         using var current = System.Diagnostics.Process.GetCurrentProcess();
-        var driver = new WinAppDriverAdapter();
+        var driver = new WinCoreDriverAdapter();
         Assert.Throws<InvalidOperationException>(() => driver.Launch(Environment.ProcessPath!));
         driver.Dispose();
         Assert.Multiple(() =>
@@ -63,7 +84,7 @@ public sealed class WinAppDriverTests
     [Test]
     public void DisposedAdapterRejectsLaunchBeforeTouchingTheFileSystem()
     {
-        var driver = new WinAppDriverAdapter();
+        var driver = new WinCoreDriverAdapter();
         driver.Dispose();
         Assert.Throws<ObjectDisposedException>(() => driver.Launch("unused.exe"));
     }
@@ -77,7 +98,7 @@ public sealed class WinAppDriverTests
             ModuleError = () => new InvalidOperationException("Process has exited.")
         };
         var live = new FakeProcessCandidate { FileName = @"C:\app\TradeBlotter.Sut.exe" };
-        var found = WinAppDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
+        var found = WinCoreDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
             @"C:\app\TradeBlotter.Sut.exe",
             () => [exited, live],
             TimeSpan.FromMilliseconds(100),
@@ -99,11 +120,11 @@ public sealed class WinAppDriverTests
         var firstAttemptCandidate = new FakeProcessCandidate
         {
             HasExitedValue = false,
-            ModuleError = () => new Win32Exception(WinAppDriverAdapter.ErrorPartialCopy)
+            ModuleError = () => new Win32Exception(WinCoreDriverAdapter.ErrorPartialCopy)
         };
         var recovered = new FakeProcessCandidate { FileName = @"C:\app\TradeBlotter.Sut.exe" };
         var sleeps = 0;
-        var found = WinAppDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
+        var found = WinCoreDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
             @"C:\app\TradeBlotter.Sut.exe",
             () => ++attempt == 1 ? [firstAttemptCandidate] : [recovered],
             TimeSpan.FromSeconds(2),
@@ -122,9 +143,9 @@ public sealed class WinAppDriverTests
         var persistent = new FakeProcessCandidate
         {
             HasExitedValue = false,
-            ModuleError = () => new Win32Exception(WinAppDriverAdapter.ErrorPartialCopy)
+            ModuleError = () => new Win32Exception(WinCoreDriverAdapter.ErrorPartialCopy)
         };
-        var error = Assert.Throws<Win32Exception>(() => WinAppDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
+        var error = Assert.Throws<Win32Exception>(() => WinCoreDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
             @"C:\app\TradeBlotter.Sut.exe",
             () => [persistent],
             TimeSpan.Zero,
@@ -132,7 +153,7 @@ public sealed class WinAppDriverTests
             _ => { }));
         Assert.Multiple(() =>
         {
-            Assert.That(error!.NativeErrorCode, Is.EqualTo(WinAppDriverAdapter.ErrorPartialCopy));
+            Assert.That(error!.NativeErrorCode, Is.EqualTo(WinCoreDriverAdapter.ErrorPartialCopy));
             Assert.That(persistent.Disposed, Is.True);
         });
     }
@@ -147,7 +168,7 @@ public sealed class WinAppDriverTests
             ModuleError = () => new Win32Exception(5)
         };
         var trailing = new FakeProcessCandidate { FileName = @"C:\other\Other.exe" };
-        Assert.Throws<Win32Exception>(() => WinAppDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
+        Assert.Throws<Win32Exception>(() => WinCoreDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
             @"C:\app\TradeBlotter.Sut.exe",
             () => [matched, denied, trailing],
             TimeSpan.FromSeconds(1),
@@ -167,7 +188,7 @@ public sealed class WinAppDriverTests
         var first = new FakeProcessCandidate { FileName = @"C:\app\TradeBlotter.Sut.exe" };
         var second = new FakeProcessCandidate { FileName = @"C:\app\TradeBlotter.Sut.exe" };
         var trailing = new FakeProcessCandidate { FileName = @"C:\other\Other.exe" };
-        var error = Assert.Throws<InvalidOperationException>(() => WinAppDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
+        var error = Assert.Throws<InvalidOperationException>(() => WinCoreDriverAdapter.FindMatchingProcess<FakeProcessCandidate>(
             @"C:\app\TradeBlotter.Sut.exe",
             () => [first, second, trailing],
             TimeSpan.FromSeconds(1),
@@ -182,7 +203,7 @@ public sealed class WinAppDriverTests
         });
     }
 
-    private sealed class FakeProcessCandidate : WinAppDriverAdapter.IProcessCandidate
+    private sealed class FakeProcessCandidate : WinCoreDriverAdapter.IProcessCandidate
     {
         public bool HasExitedValue { get; init; }
         public string? FileName { get; init; }

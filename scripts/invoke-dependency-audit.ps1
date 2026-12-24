@@ -41,7 +41,7 @@ try {
         $stdoutLines = @()
         $tempErr = Join-Path $EvidenceRoot 'npm-stderr.tmp'
         try {
-            $stdoutLines = @(& npm audit --package-lock-only --json --prefix tools/winappdriver 2> $tempErr)
+            $stdoutLines = @(& npm audit --package-lock-only --json --prefix tools/wincore 2> $tempErr)
             $nativeExitCode = $LASTEXITCODE
         } catch {
             $stderrLines.Add($_.Exception.Message)
@@ -62,7 +62,7 @@ try {
             'tests/TradeBlotter.Framework.Tests/TradeBlotter.Framework.Tests.csproj',
             'tests/TradeBlotter.Screenplay.Tests/TradeBlotter.Screenplay.Tests.csproj',
             'tests/TradeBlotter.Specs/TradeBlotter.Specs.csproj',
-            'src/TradeBlotter.Framework.WinAppDriver/TradeBlotter.Framework.WinAppDriver.csproj',
+            'src/TradeBlotter.Framework.WinCore/TradeBlotter.Framework.WinCore.csproj',
             'tools/TradeBlotter.Benchmarks/TradeBlotter.Benchmarks.csproj',
             'tests/TradeBlotter.Benchmarks.Tests/TradeBlotter.Benchmarks.Tests.csproj'
         )

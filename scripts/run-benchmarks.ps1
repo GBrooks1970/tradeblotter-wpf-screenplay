@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('flaui','winappdriver','ranorex','ranorex-mock')][string[]] $Drivers = @('flaui','winappdriver','ranorex'),
+    [ValidateSet('flaui','wincore','ranorex','ranorex-mock')][string[]] $Drivers = @('flaui','wincore','ranorex'),
     [ValidateRange(1,100)][int] $Repetitions = 3,
     [ValidateRange(1,1000)][int] $Lookups = 20,
     [ValidateRange(0,10)][int] $Warmups = 1,

@@ -1,5 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
+using System.Runtime.InteropServices;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Appium;
 using OpenQA.Selenium.Appium.Windows;
@@ -7,23 +9,21 @@ using TradeBlotter.Framework.Abstractions;
 using Locator = TradeBlotter.Framework.Abstractions.By;
 using WebBy = OpenQA.Selenium.By;
 
-namespace TradeBlotter.Framework.WinAppDriver;
+namespace TradeBlotter.Framework.WinCore;
 
-/// <summary>Owns a SUT process and a W3C Appium session backed by WinAppDriver.</summary>
-public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
+/// <summary>Owns a SUT process and a W3C Appium session backed by the WinCore driver.</summary>
+public sealed class WinCoreDriverAdapter : IWindowsAutomationDriver
 {
     private readonly Uri server;
-    private readonly Uri wad;
     private WindowsDriver? session;
     private IWebElement? window;
     private Process? process;
     private bool disposed;
     public int? ProcessId => process?.Id;
 
-    public WinAppDriverAdapter(string serverUrl = "http://127.0.0.1:4723", string wadUrl = "http://127.0.0.1:4724")
+    public WinCoreDriverAdapter(string serverUrl = "http://127.0.0.1:4723")
     {
         server = LocalEndpoint(serverUrl);
-        wad = LocalEndpoint(wadUrl);
     }
 
     private static Uri LocalEndpoint(string value)
@@ -49,17 +49,13 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
         }
         try
         {
-            var options = new AppiumOptions { PlatformName = "Windows", AutomationName = "Windows", App = fullPath };
-            options.AddAdditionalAppiumOption("appArguments", arguments);
-            options.AddAdditionalAppiumOption("wadUrl", wad.AbsoluteUri.TrimEnd('/'));
-            options.AddAdditionalAppiumOption("newCommandTimeout", 60);
-            session = new WindowsDriver(server, options, TimeSpan.FromSeconds(30));
+            session = new WindowsDriver(server, SessionOptions(fullPath, arguments), TimeSpan.FromSeconds(30));
             process = FindApplication(fullPath)
-                ?? throw new InvalidOperationException("WinAppDriver did not launch the requested executable.");
+                ?? throw new InvalidOperationException("WinCore did not launch the requested executable.");
             session.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
             window = session.FindElement(WebBy.XPath("/*"));
             if (window.GetAttribute("ProcessId") != process.Id.ToString())
-                throw new InvalidOperationException("WinAppDriver attached to an unexpected application process.");
+                throw new InvalidOperationException("WinCore attached to an unexpected application process.");
         }
         catch
         {
@@ -69,6 +65,14 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
             Close();
             throw;
         }
+    }
+
+    internal static AppiumOptions SessionOptions(string executablePath, string arguments)
+    {
+        var options = new AppiumOptions { PlatformName = "Windows", AutomationName = "Wincore", App = executablePath };
+        options.AddAdditionalAppiumOption("appArguments", arguments);
+        options.AddAdditionalAppiumOption("newCommandTimeout", 60);
+        return options;
     }
 
     internal const int ErrorPartialCopy = 299;
@@ -183,10 +187,15 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
     private static WebBy Translate(Locator locator) => locator.Strategy switch
     {
         LocatorStrategy.AutomationId => MobileBy.AccessibilityId(locator.Value),
-        LocatorStrategy.Name => WebBy.XPath($"//*[@Name={XPathLiteral(locator.Value)}]"),
-        LocatorStrategy.XPath => WebBy.XPath(locator.Value),
+        LocatorStrategy.Name => ControlView($"//*[@Name={XPathLiteral(locator.Value)}]"),
+        LocatorStrategy.XPath => ControlView(locator.Value),
         _ => throw new ArgumentOutOfRangeException(nameof(locator))
     };
+
+    // WinCore evaluates XPath over the raw UIA tree, which includes parts such as
+    // DataGrid row headers. The driver contract exposes the control view, as FlaUI does.
+    private static WebBy ControlView(string expression) =>
+        WebBy.XPath($"({expression})[lower-case(@IsControlElement)='true']");
 
     private static string XPathLiteral(string value)
     {
@@ -218,14 +227,14 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
         // Native Name is an XML attribute, anchored to the same parent scope.
         if (locator.Strategy == LocatorStrategy.Name)
             locator = Locator.XPath($".//*[@Name={XPathLiteral(locator.Value)}]");
-        // WinAppDriver does not preserve the UIA element-relative XPath context.
-        // Anchor to the current element's native RuntimeId in the session tree.
+        // Anchor relative XPath to the current element's native RuntimeId in the
+        // session tree, so a query can never match outside its parent.
         if (locator.Strategy == LocatorStrategy.XPath && locator.Value.StartsWith("./", StringComparison.Ordinal))
         {
             var runtimeId = root.GetAttribute("RuntimeId");
             if (string.IsNullOrEmpty(runtimeId) || runtimeId.Any(c => !char.IsAsciiDigit(c) && c != '.' && c != '-'))
-                throw new InvalidOperationException("WinAppDriver returned an invalid element RuntimeId.");
-            var found = Live.FindElements(WebBy.XPath($"//*[@RuntimeId='{runtimeId}']{locator.Value[1..]}"));
+                throw new InvalidOperationException("WinCore returned an invalid element RuntimeId.");
+            var found = Live.FindElements(ControlView($"//*[@RuntimeId='{runtimeId}']{locator.Value[1..]}"));
             return found;
         }
         return root.FindElements(Translate(locator));
@@ -247,25 +256,64 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
     public void SwitchToWindow(Locator locator)
     {
         var driver = Live;
-        var previousHandle = driver.CurrentWindowHandle;
+        ArgumentNullException.ThrowIfNull(locator);
+        var identity = WindowIdentity(locator);
+        var previousHandle = CurrentHandle(driver);
         try
         {
-            window = WaitFor(() =>
-            {
-                foreach (var handle in driver.WindowHandles)
-                {
-                    driver.SwitchTo().Window(handle);
-                    var found = driver.FindElements(Translate(locator)).FirstOrDefault();
-                    if (found is not null) return found;
-                }
-                return null;
-            }, $"window {locator}");
+            window = WaitFor(() => OwnedWindows(driver)
+                .Select(handle => WindowMatching(driver, handle, identity))
+                .FirstOrDefault(found => found is not null), $"window {locator}");
         }
         catch
         {
-            if (driver.WindowHandles.Contains(previousHandle)) driver.SwitchTo().Window(previousHandle);
+            if (previousHandle is not null && OwnedWindows(driver).Contains(previousHandle)) driver.SwitchTo().Window(previousHandle);
             throw;
         }
+    }
+
+    // A window is identified by its own properties, not by something inside it.
+    // WinCore's accessibility-id search covers descendants only, so ask the root.
+    private static WebBy WindowIdentity(Locator locator) => locator.Strategy switch
+    {
+        LocatorStrategy.AutomationId => WebBy.XPath($"/*[@AutomationId={XPathLiteral(locator.Value)}]"),
+        LocatorStrategy.Name => WebBy.XPath($"/*[@Name={XPathLiteral(locator.Value)}]"),
+        LocatorStrategy.XPath => WebBy.XPath(locator.Value),
+        _ => throw new ArgumentOutOfRangeException(nameof(locator))
+    };
+
+    // The window that was current may have closed itself, for example a submitted dialog.
+    private static string? CurrentHandle(WindowsDriver driver)
+    {
+        try { return driver.CurrentWindowHandle; }
+        catch (WebDriverException) { return null; }
+    }
+
+    // WinCore lists every titled window on the desktop. Switching brings a window
+    // to the foreground, so never touch one that the owned SUT does not own.
+    private string[] OwnedWindows(WindowsDriver driver) =>
+        driver.WindowHandles.Where(handle => OwnerOf(handle) == process?.Id).ToArray();
+
+    private static int OwnerOf(string handle)
+    {
+        var digits = handle.StartsWith("0x", StringComparison.OrdinalIgnoreCase) ? handle[2..] : handle;
+        if (!long.TryParse(digits, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var value)) return 0;
+        _ = GetWindowThreadProcessId(new IntPtr(value), out var owner);
+        return (int)owner;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr window, out uint processId);
+
+    private static IWebElement? WindowMatching(WindowsDriver driver, string handle, WebBy identity)
+    {
+        try
+        {
+            driver.SwitchTo().Window(handle);
+            return driver.FindElements(identity).FirstOrDefault();
+        }
+        // The window closed between listing and inspection; the bounded wait retries.
+        catch (Exception error) when (error is NoSuchWindowException or StaleElementReferenceException) { return null; }
     }
 
     public void Close()
@@ -313,7 +361,7 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
         finally { disposed = true; }
     }
 
-    private sealed class Element(WinAppDriverAdapter owner, WindowsDriver originalSession, IWebElement element) : IAutomationElement
+    private sealed class Element(WinCoreDriverAdapter owner, WindowsDriver originalSession, IWebElement element) : IAutomationElement
     {
         private IWebElement LiveElement
         {
@@ -353,18 +401,12 @@ public sealed class WinAppDriverAdapter : IWindowsAutomationDriver
             }, "expanded combo-box items");
             var index = items.ToList().FindIndex(item => item.GetAttribute("Name") == text);
             if (index < 0) throw new InvalidOperationException($"Combo-box option '{text}' was not found.");
-            var target = items[index].GetAttribute("RuntimeId");
-            ArgumentException.ThrowIfNullOrWhiteSpace(target);
             // WPF logical ListItem peers may acknowledge Click without selecting.
             // Navigate the actual option order and confirm the selection pattern.
             LiveElement.SendKeys(Keys.Home + string.Concat(Enumerable.Repeat(Keys.ArrowDown, index)) + Keys.Enter);
-            // Selection is exposed in WinAppDriver's XML tree, but its attribute
-            // endpoint returns null for this UIA pattern property.
-            var comboId = LiveElement.GetAttribute("RuntimeId");
-            ArgumentException.ThrowIfNullOrWhiteSpace(comboId);
-            WaitFor(() => owner.Live.FindElements(WebBy.XPath(
-                $"//*[@RuntimeId={XPathLiteral(comboId)} and @Selection={XPathLiteral(target)}]"))
-                .FirstOrDefault(), $"selected option {text}");
+            // A combo box has no text pattern, so WinCore answers Text from its UIA
+            // selection. That is the selected option, not the option we asked for.
+            WaitFor(() => LiveElement.Text == text ? text : null, $"selected option {text}");
         }
         public IAutomationElement Find(Locator locator) => owner.Wrap(WaitFor(
             () => owner.FindWithin(LiveElement, locator).FirstOrDefault(), $"element {locator}"));

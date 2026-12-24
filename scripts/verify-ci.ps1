@@ -40,7 +40,7 @@ try {
         'tests/TradeBlotter.Framework.Tests/TradeBlotter.Framework.Tests.csproj',
         'tests/TradeBlotter.Screenplay.Tests/TradeBlotter.Screenplay.Tests.csproj',
         'tests/TradeBlotter.Specs/TradeBlotter.Specs.csproj',
-        'src/TradeBlotter.Framework.WinAppDriver/TradeBlotter.Framework.WinAppDriver.csproj',
+        'src/TradeBlotter.Framework.WinCore/TradeBlotter.Framework.WinCore.csproj',
         'tools/TradeBlotter.Benchmarks/TradeBlotter.Benchmarks.csproj',
         'tests/TradeBlotter.Benchmarks.Tests/TradeBlotter.Benchmarks.Tests.csproj'
     )
@@ -51,7 +51,7 @@ try {
 
     $env:TRADEBLOTTER_SUT = Join-Path $repoPath 'src/TradeBlotter.Sut/bin/Release/net9.0-windows/TradeBlotter.Sut.exe'
     $suites = @(
-        @{ Name = 'framework'; Project = $projects[4]; Filter = 'TestCategory=Unit'; Count = 35 },
+        @{ Name = 'framework'; Project = $projects[4]; Filter = 'TestCategory=Unit'; Count = 33 },
         @{ Name = 'screenplay'; Project = $projects[5]; Filter = 'TestCategory=Unit'; Count = 34 },
         @{ Name = 'bdd'; Project = $projects[6]; Filter = 'FullyQualifiedName~TradeBlotter.Specs.Features.'; Count = 10 },
         @{ Name = 'native'; Project = $projects[4]; Filter = 'TestCategory=NativeSmoke'; Count = 1 },
@@ -70,7 +70,7 @@ try {
     # -AllowUnavailable excuses native Ranorex only; FlaUI must still record three measured PASS samples.
     Assert-BenchmarkSamples -Path (Join-Path $runPath 'benchmark/samples.csv') -Engine 'flaui' -Expected 3
     Write-Host 'VERIFIED flaui benchmark: 3/3 measured PASS samples'
-    Write-Host 'PASS: TRX and dependency-audit evidence tests, 100 tests, five TRX reports and verified FlaUI benchmark evidence, no remaining SUT process.'
+    Write-Host 'PASS: TRX and dependency-audit evidence tests, 98 tests, five TRX reports and verified FlaUI benchmark evidence, no remaining SUT process.'
 }
 finally {
     Pop-Location

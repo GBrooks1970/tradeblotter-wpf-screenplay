@@ -23,7 +23,7 @@ public static class BenchmarkCommandLine
                 throw new ArgumentException($"Unknown, duplicate or malformed argument: {arg}");
         }
         string Get(string key, string fallback) => values.GetValueOrDefault(key, fallback);
-        var names = Get("--drivers", "flaui,winappdriver,ranorex").Split(',');
+        var names = Get("--drivers", "flaui,wincore,ranorex").Split(',');
         if (names.Distinct().Count() != names.Length) throw new ArgumentException("Duplicate drivers are not allowed.");
         var engines = names.Select(EngineCatalog.Resolve).ToArray();
         var sut = Path.GetFullPath(Get("--sut", "src/TradeBlotter.Sut/bin/Release/net9.0-windows/TradeBlotter.Sut.exe"));

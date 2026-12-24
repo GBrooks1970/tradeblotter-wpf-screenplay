@@ -2,28 +2,5 @@
   "schemaVersion": 1,
   "blockAtOrAbove": "high",
   "maximumExceptionDays": 14,
-  "exceptions": [
-    {
-      "kind": "vulnerability",
-      "stack": "npm",
-      "id": "GHSA-pqg4-j6r4-53mv",
-      "package": "shell-quote",
-      "owner": "Gary Brooks",
-      "reason": "Bundled (inBundle: true via teen_process@4.2.1) inside deprecated loopback-only CI proxy appium-windows-driver@6.3.1; cannot be overridden by npm overrides. Tracked for migration/retirement in TB-07B.",
-      "approvedBy": "Gary Brooks",
-      "introducedOn": "2026-12-16",
-      "expiresOn": "2026-12-29"
-    },
-    {
-      "kind": "vulnerability",
-      "stack": "npm",
-      "id": "GHSA-mrwp-f3q8-3g9p",
-      "package": "follow-redirects",
-      "owner": "Gary Brooks",
-      "reason": "Bundled (inBundle: true via axios@1.20.0) inside deprecated loopback-only CI proxy appium-windows-driver@6.3.1; cannot be overridden by npm overrides. Tracked for migration/retirement in TB-07B.",
-      "approvedBy": "Gary Brooks",
-      "introducedOn": "2026-12-16",
-      "expiresOn": "2026-12-29"
-    }
-  ]
+  "exceptions": []
 }

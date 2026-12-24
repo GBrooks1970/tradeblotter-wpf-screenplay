@@ -11,7 +11,7 @@ on:
       - scripts/DependencyAudit.psm1
       - scripts/invoke-dependency-audit.ps1
       - scripts/tests/Test-DependencyAudit.ps1
-      - tools/winappdriver/package*.json
+      - tools/wincore/package*.json
       - '**/*.csproj'
 
 permissions:
