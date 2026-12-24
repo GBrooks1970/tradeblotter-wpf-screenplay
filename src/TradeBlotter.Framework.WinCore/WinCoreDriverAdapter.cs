@@ -187,10 +187,15 @@ public sealed class WinCoreDriverAdapter : IWindowsAutomationDriver
     private static WebBy Translate(Locator locator) => locator.Strategy switch
     {
         LocatorStrategy.AutomationId => MobileBy.AccessibilityId(locator.Value),
-        LocatorStrategy.Name => WebBy.XPath($"//*[@Name={XPathLiteral(locator.Value)}]"),
-        LocatorStrategy.XPath => WebBy.XPath(locator.Value),
+        LocatorStrategy.Name => ControlView($"//*[@Name={XPathLiteral(locator.Value)}]"),
+        LocatorStrategy.XPath => ControlView(locator.Value),
         _ => throw new ArgumentOutOfRangeException(nameof(locator))
     };
+
+    // WinCore evaluates XPath over the raw UIA tree, which includes parts such as
+    // DataGrid row headers. The driver contract exposes the control view, as FlaUI does.
+    private static WebBy ControlView(string expression) =>
+        WebBy.XPath($"({expression})[lower-case(@IsControlElement)='true']");
 
     private static string XPathLiteral(string value)
     {
@@ -229,7 +234,7 @@ public sealed class WinCoreDriverAdapter : IWindowsAutomationDriver
             var runtimeId = root.GetAttribute("RuntimeId");
             if (string.IsNullOrEmpty(runtimeId) || runtimeId.Any(c => !char.IsAsciiDigit(c) && c != '.' && c != '-'))
                 throw new InvalidOperationException("WinCore returned an invalid element RuntimeId.");
-            var found = Live.FindElements(WebBy.XPath($"//*[@RuntimeId='{runtimeId}']{locator.Value[1..]}"));
+            var found = Live.FindElements(ControlView($"//*[@RuntimeId='{runtimeId}']{locator.Value[1..]}"));
             return found;
         }
         return root.FindElements(Translate(locator));
