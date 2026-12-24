@@ -403,7 +403,7 @@ public sealed class WinCoreDriverAdapter : IWindowsAutomationDriver
             if (index < 0) throw new InvalidOperationException($"Combo-box option '{text}' was not found.");
             // WPF logical ListItem peers may acknowledge Click without selecting.
             // Navigate the actual option order and confirm the selection pattern.
-            LiveElement.SendKeys(Keys.Home + string.Concat(Enumerable.Repeat(Keys.ArrowDown, (index + 1) % items.Count)) + Keys.Enter);
+            LiveElement.SendKeys(Keys.Home + string.Concat(Enumerable.Repeat(Keys.ArrowDown, index)) + Keys.Enter);
             // A combo box has no text pattern, so WinCore answers Text from its UIA
             // selection. That is the selected option, not the option we asked for.
             WaitFor(() => LiveElement.Text == text ? text : null, $"selected option {text}");
