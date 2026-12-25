@@ -13,7 +13,7 @@ support, illustrated with Mermaid diagrams and a guided exercise.
 
 ## Development Workflow
 
-Backlog v18 parks TB-08B until a licensed Ranorex SDK is available and the owner resumes work.
+Backlog v19 parks TB-08B until a licensed Ranorex SDK is available and the owner resumes work.
 Preserve the driver boundary and the historical implementation logs.
 
   - **What is authoritative now?** Read the [backlog](docs/backlog.md),

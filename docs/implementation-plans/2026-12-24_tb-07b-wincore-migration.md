@@ -1,7 +1,7 @@
 ---
 version: 1
 created: 2026-12-24T19:53Z
-updated: 2026-12-24T20:17Z
+updated: 2026-12-24T20:31Z
 project: tradeblotter-wpf-screenplay
 type: implementation-plan
 item: TB-07B
@@ -9,7 +9,7 @@ status: approved
 approved: 2026-12-24
 approved-by: Gary Brooks
 merge-authority: owner, separately for each merge
-delivered: in-progress
+delivered: "2026-12-24"
 language: en-GB
 ---
 
@@ -159,9 +159,14 @@ It does not cover any merge.
 
 ## Outcome
 
-In progress. Steps 1 to 5 are done in draft
-[PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25). Step 6 waits for the
-owner's merge decision.
+Delivered on 2026-12-24. The owner authorised the merge of [PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25)
+the same day, and it merged at `852f5c1` with the exact files tested at `739ca3a`.
+
+  - **On `main`:** [Windows desktop CI](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/51661343412) passed with 10 of 10
+    on WinCore and 98 of 98 in the default gate. The [dependency audit](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/51661349524)
+    passed for npm and NuGet with no findings and no exceptions.
+  - **Records:** [implementation log](../implementation-logs/2026-12-24_tb-07b-wincore-migration.md) and
+    [walkthrough](../walkthroughs/2026-12-24_tb-07b-wincore-migration.md).
 
   - **Parity:** 10 of 10 on WinCore at `d27c692`, with three measured samples
     ([run 51658926255](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/51658926255)). The first run failed 0 of 10
