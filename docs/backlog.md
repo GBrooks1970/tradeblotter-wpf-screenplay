@@ -8,8 +8,8 @@
 
 # TradeBlotter.WPF — Backlog
 
-**Version:** 19 — `TB-07B` merged on `main` on 2026-12-24 ([PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25), `852f5c1`, `Windows desktop CI` run `51661343412` green): the second driver lane runs on Appium WinCore and the audit has no exceptions. `TB-08B` and the project stay parked pending licensed Ranorex. Version 18: `TB-07B` is in progress ([PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25), owner-approved [plan](implementation-plans/2026-12-24_tb-07b-wincore-migration.md)): the second driver lane moves to Appium WinCore and both audit exceptions are removed. `TB-08B` stays parked. Version 17: `TB-MAINT-01` merged on `main` on 2026-12-21 ([PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23), `a528f4c`, `Windows desktop CI` run `50840724682` green); `TB-07B` stays open (`READY TO START`, 14-day bundled `appium-windows-driver@6.3.1` policy exceptions expire `2026-12-29`); `TB-08B` and the project stay parked pending licensed Ranorex. Version 16: `TB-MAINT-01` delivered on 2026-12-16 under the owner-approved [maintenance plan](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) (`XPS-01 v1` Tranche 1, with owner addendum A1 opening `TB-07B`). Version 15: TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`). Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
-**Last Updated:** 2026-12-24
+**Version:** 20 — Implementation Kanban board added on 2026-12-25 under the owner-approved portfolio [P-13 stage 4 plan](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/docs/implementation-plans/2026-12-23_p-13-stage-4-boards.md): headings and status lines only, plus a score for the accepted limit-price defect so that it has a card. No item changed meaning. Version 19: `TB-07B` merged on `main` on 2026-12-24 ([PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25), `852f5c1`, `Windows desktop CI` run `51661343412` green): the second driver lane runs on Appium WinCore and the audit has no exceptions. `TB-08B` and the project stay parked pending licensed Ranorex. Version 18: `TB-07B` is in progress ([PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25), owner-approved [plan](implementation-plans/2026-12-24_tb-07b-wincore-migration.md)): the second driver lane moves to Appium WinCore and both audit exceptions are removed. `TB-08B` stays parked. Version 17: `TB-MAINT-01` merged on `main` on 2026-12-21 ([PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23), `a528f4c`, `Windows desktop CI` run `50840724682` green); `TB-07B` stays open (`READY TO START`, 14-day bundled `appium-windows-driver@6.3.1` policy exceptions expire `2026-12-29`); `TB-08B` and the project stay parked pending licensed Ranorex. Version 16: `TB-MAINT-01` delivered on 2026-12-16 under the owner-approved [maintenance plan](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) (`XPS-01 v1` Tranche 1, with owner addendum A1 opening `TB-07B`). Version 15: TB-CAND-01 and TB-CAND-02 merged on 2026-12-14 (#20, `ebf50d0`). Version 14: both delivered on 2026-12-13 as a scoped exception under the owner-approved [negative-controls plan](implementation-plans/2026-12-13_tb-cand-01-02-negative-controls.md). Version 13: the two candidates added from the portfolio verdict-script survey (P-15). Version 12: session closure recorded.
+**Last Updated:** 2026-12-25
 **Based on:** [`project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md`](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/project-specs/potential-project-outlines/tradeblotter-wpf-screenplay.md) and [`portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md`](https://github.com/GBrooks1970/test-automation-portfolio/blob/main/portfolio-docs/PORTFOLIO_TRADEBLOTTER_PROBE_2026-09-18.md)
 
 This backlog tracks the architecture, test automation harness, Screenplay pattern implementation, multi-driver abstraction, and CI delivery for the TradeBlotter.WPF desktop automation project.
@@ -25,6 +25,12 @@ wrap-up. Resume only when the SDK and licensed execution environment are availab
 - **HIGH (20–30):** Critical — immediate action required
 - **MEDIUM (10–19):** Important — schedule within current sprint cycle
 - **LOW (0–9):** Desirable — schedule when capacity allows
+
+**Kanban board:** The board is generated from this file. After an edit, run
+`npx portfolio-kanban-generator@1.2.1 --project tradeblotter-wpf-screenplay --dialect risk-block`
+from the repository root and commit the board. An open or parked item needs the heading
+`#### Risk <ref>: <title> — Score: N` to get a card. Other headings can be skipped without a
+warning, so check the ticket count.
 
 ---
 
@@ -45,7 +51,7 @@ No open HIGH-priority risks.
 **Priority Score:** Security Impact (3) + Breakage Probability (5) + Maintenance Burden (4) = **12 points**  
 **Impact:** Commercial enterprise driver adapter and empirical benchmarking suite.  
 **Effort:** 6–8 hrs  
-**Status:** COMPLETE (TB-08A); BLOCKED (TB-08B)
+**Status:** BLOCKED (TB-08B); TB-08A delivered
 **Affected Stacks:** Driver Abstraction & Benchmarking  
 
 **Problem:**
@@ -304,7 +310,7 @@ Without a robust driver abstraction layer, test step definitions directly couple
 
 ## Candidates
 
-#### TB-MAINT-01: MIT licence, security advisories, weekly dependency audit, teardown races and verdict gates — Score: 21
+#### Risk TB-MAINT-01: MIT licence, security advisories, weekly dependency audit, teardown races and verdict gates — Score: 21
 
 **Status:** COMPLETE (merged 2026-12-21 in [PR #23](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/23) at `a528f4c`, `Windows desktop CI` run [`50840724682`](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/50840724682) green; delivered under owner-approved [plan v1](implementation-plans/2026-12-15_tb-maint-01-licence-security-teardown-and-gates.md) and owner addendum A1; `TB-07B` open until `2026-12-29` exception expiry; `TB-08B` stays parked). Evidence: [implementation log](implementation-logs/2026-12-16_tb-maint-01-licence-security-teardown-and-gates.md).
 
@@ -312,7 +318,7 @@ Without a robust driver abstraction layer, test step definitions directly couple
 
 Bounded Tranche 1 maintenance slice delivering root MIT `LICENSE`, direct `System.Text.Json 10.0.16` NuGet remediation (0 NuGet vulnerabilities across all 10 projects), `tools/winappdriver` upgrade (`appium 3.9.1`, `appium-windows-driver 6.3.1`, 7 overrides eliminating all 28 non-bundled npm advisories) with two owner-approved 14-day policy exceptions (expiring `2026-12-29`) for upstream-deprecated bundled advisories tracked in `TB-07B`, weekly `.github/workflows/dependency-audit.yml` with Node 24-compatible SHA-pinned GitHub Actions, teardown and process-discovery race fixes (6 new unit tests taking framework unit tests `29 -> 35` and the default CI gate `94 -> 100`), residual verdict-gate hardening (`Assert-BenchmarkSamples` for `flaui`, NUnit `TestCategory` filters, `Test-TrxEvidence.ps1` 18th case, `run-benchmarks.ps1` `git status` exit-code guard, `run-bdd.ps1` orphan check), and documentation/backlog reconciliation.
 
-#### TB-07B: Migrate or retire deprecated `appium-windows-driver` proxy — Score: 15
+#### Risk TB-07B: Migrate or retire deprecated `appium-windows-driver` proxy — Score: 15
 
 **Status:** COMPLETE (merged 2026-12-24 in [PR #25](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/pull/25) at `852f5c1`, `Windows desktop CI` run [`51661343412`](https://github.com/GBrooks1970/tradeblotter-wpf-screenplay/actions/runs/51661343412) green; logged 2026-12-16 under owner addendum A1 to `TB-MAINT-01 v1` and delivered under owner-approved [plan v1](implementation-plans/2026-12-24_tb-07b-wincore-migration.md)).
 
@@ -322,9 +328,11 @@ Bounded Tranche 1 maintenance slice delivering root MIT `LICENSE`, direct `Syste
 
 **Resolution:** The lane now runs on `appium-wincore-driver@6.2.5` with `appium@4.1.0`. All ten unchanged BDD scenarios pass, both exceptions and all seven overrides are gone, and the npm and NuGet audits pass with no findings. See [WinCore parity](wincore-parity.md) and the [implementation log](implementation-logs/2026-12-24_tb-07b-wincore-migration.md).
 
-#### SUT Limit-Price Boundary (Owner Decision A7.1) — Accepted Fixture Defect
+#### Risk A7.1: SUT Limit-Price Boundary, Accepted Fixture Defect — Score: 3
 
 **Status:** RECORDED (settled 2026-12-14 by project owner Gary Brooks; reaffirmed 2026-12-16 under `TB-MAINT-01 v1`).
+
+**Priority Score:** Security Impact (0) + Breakage Probability (1) + Maintenance Burden (2) = **3 points**
 
 `src/TradeBlotter.Sut/OrderEntryDialog.xaml.cs` checks numeric parseability for `LIMIT` prices rather than rejecting zero or negative values. That permissive validation is intentionally retained as a documented pedagogical fixture defect rather than altered in the SUT (see [SUT guide](../src/TradeBlotter.Sut/README.md)).
 
@@ -337,9 +345,9 @@ read at `d2af5cc`, routed under the owner-approved
 Both were approved on 2026-12-13 as a scoped exception (plan decision D1) and delivered the same
 day and merged on 2026-12-14 (#20, `ebf50d0`); neither changes the parked state of TB-08B. Evidence: [implementation log](implementation-logs/2026-12-13_tb-cand-01-02-negative-controls.md).
 
-#### TB-CAND-01: Prove the TRX count gates fail on a missing, empty or malformed result — Score: 11
+#### Risk TB-CAND-01: Prove the TRX count gates fail on a missing, empty or malformed result — Score: 11
 
-**Status:** Done 2026-12-13, merged 2026-12-14 (#20, `ebf50d0`). Both scripts now call one shared check,
+**Status:** COMPLETE 2026-12-13, merged 2026-12-14 (#20, `ebf50d0`). Both scripts now call one shared check,
 `scripts/TrxEvidence.psm1`, which names the suite and the cause for each bad input.
 `scripts/tests/Test-TrxEvidence.ps1` (17 cases) runs first in `verify-ci.ps1`. As found, every bad
 input already failed, but seven of eight TRX cases did so through incidental errors.
@@ -354,9 +362,9 @@ missing or malformed TRX fails only through incidental PowerShell errors, and no
 Suggested: Pester (or script-level) cases that feed each script a missing, an empty and a malformed
 TRX, and a short `samples.csv`, and expect a non-zero exit.
 
-#### TB-CAND-02: Test the benchmark runner's empty-sample and CLI guards — Score: 6
+#### Risk TB-CAND-02: Test the benchmark runner's empty-sample and CLI guards — Score: 6
 
-**Status:** Done 2026-12-13, merged 2026-12-14 (#20, `ebf50d0`). The CLI checks moved, unchanged, into
+**Status:** COMPLETE 2026-12-13, merged 2026-12-14 (#20, `ebf50d0`). The CLI checks moved, unchanged, into
 `BenchmarkCommandLine`; eight new tests cover the empty sample list and each guard, taking the
 benchmark suite from 12 to 20 and the default gate from 86 to 94 tests. Every guard already
 worked; removing two of them made the matching tests fail.

@@ -7,13 +7,15 @@ Screenplay core with trading and read-only auditing actors, and four Reqnroll
 order-placement scenarios plus four cancellation/state examples and two ticker examples. A Windows CI workflow runs the complete verification
 gate; [hosted acceptance evidence](docs/windows-ci.md) tracks TB-04 completion.
 
+**Kanban board:** [backlog board](https://gbrooks1970.github.io/tradeblotter-wpf-screenplay/), generated from [`docs/backlog.md`](docs/backlog.md).
+
 Start with the [SUT learning guide](src/TradeBlotter.Sut/README.md) for the
 application's purpose, design, order flow, simulated behaviour and automation
 support, illustrated with Mermaid diagrams and a guided exercise.
 
 ## Development Workflow
 
-Backlog v19 parks TB-08B until a licensed Ranorex SDK is available and the owner resumes work.
+Backlog v20 parks TB-08B until a licensed Ranorex SDK is available and the owner resumes work.
 Preserve the driver boundary and the historical implementation logs.
 
   - **What is authoritative now?** Read the [backlog](docs/backlog.md),
@@ -55,7 +57,7 @@ record](docs/windows-ci.md).
 
 On Windows with .NET 9 run all six non-UI Release commands in the
 [contract](docs/project-contract.md). Scan live documents for placeholders. Leave the SUT and
-interactive probe stopped for local documentation checks. Inspect both hosted jobs in
+interactive probe stopped for local documentation checks. Inspect all three hosted jobs in
 [CI](.github/workflows/ci.yml) and the weekly [dependency audit](.github/workflows/dependency-audit.yml).
 Require `scripts/verify-ci.ps1` (including `Test-TrxEvidence.ps1` and `Test-DependencyAudit.ps1`)
 and five fresh TRX reports (33 framework, 34 Screenplay, 10 BDD, one

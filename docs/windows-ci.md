@@ -107,4 +107,7 @@ desktop stalls were diagnosed and their owned SUT processes stopped; none are
 represented as passes. Hosted acceptance currently concerns this PR branch and
 its merge previews; a default-branch run will follow the user's merge.
 
+A small Ubuntu job, `kanban`, fails when the committed Kanban board differs from what
+[the backlog](backlog.md) generates.
+
 A separate [WinCore parity job](wincore-parity.md) runs the unchanged ten BDD scenarios on another disposable runner.
