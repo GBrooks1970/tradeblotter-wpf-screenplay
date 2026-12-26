@@ -46,7 +46,7 @@ No open HIGH-priority risks.
 
 ### MEDIUM Priority (Score: 10–19)
 
-#### #8: Ranorex Studio Core API Adapter & Tri-Framework Benchmark Harness — Score: 12
+#### Risk #8: Ranorex Studio Core API Adapter & Tri-Framework Benchmark Harness — Score: 12
 
 **Priority Score:** Security Impact (3) + Breakage Probability (5) + Maintenance Burden (4) = **12 points**  
 **Impact:** Commercial enterprise driver adapter and empirical benchmarking suite.  
