@@ -58,7 +58,7 @@ log](../../docs/implementation-logs/2026-09-28_tb01-tb08a-delivery-and-parking.m
 
 On Windows with .NET 9 run all six non-UI Release commands in the
 [contract](../../docs/project-contract.md). Scan live documents for placeholders. Leave the
-SUT and interactive probe stopped for local documentation checks. Inspect both hosted jobs.
+SUT and interactive probe stopped for local documentation checks. Inspect all three hosted jobs.
 Require `scripts/verify-ci.ps1` (including `Test-TrxEvidence.ps1` and
 `Test-DependencyAudit.ps1`), five fresh TRX reports (33 framework, 34 Screenplay, 10
 BDD, one native, 20 benchmark tests), verified FlaUI benchmark samples, native evidence,

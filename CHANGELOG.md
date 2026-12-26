@@ -5,6 +5,13 @@ been published in this record.
 
 ## Unreleased
 
+### Added
+
+- P-13: an [implementation Kanban board](https://gbrooks1970.github.io/tradeblotter-wpf-screenplay/) generated from
+  `docs/backlog.md`, with an Ubuntu CI job that fails when the two differ and a Pages workflow
+  that publishes the board alone. Backlog v20 edits headings and status lines only, and scores
+  the accepted limit-price defect so that it has a card.
+
 ### Changed
 
 - TB-07B: the optional second driver lane moves from the deprecated `appium-windows-driver` and
