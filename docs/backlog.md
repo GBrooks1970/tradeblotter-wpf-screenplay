@@ -27,7 +27,7 @@ wrap-up. Resume only when the SDK and licensed execution environment are availab
 - **LOW (0–9):** Desirable — schedule when capacity allows
 
 **Kanban board:** The board is generated from this file. After an edit, run
-`npx portfolio-kanban-generator@1.2.1 --project tradeblotter-wpf-screenplay --dialect risk-block`
+`npx portfolio-kanban-generator@1.4.0 --project tradeblotter-wpf-screenplay --dialect risk-block`
 from the repository root and commit the board. An open or parked item needs the heading
 `#### Risk <ref>: <title> — Score: N` to get a card. Other headings can be skipped without a
 warning, so check the ticket count.
