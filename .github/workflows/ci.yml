@@ -29,7 +29,7 @@ jobs:
         with:
           node-version: '24'
       - name: Check Kanban board matches the backlog
-        run: npx --yes portfolio-kanban-generator@1.2.1 --project tradeblotter-wpf-screenplay --dialect risk-block --check
+        run: npx --yes portfolio-kanban-generator@1.4.0 --project tradeblotter-wpf-screenplay --dialect risk-block --check
 
   desktop:
     name: Build and verify WPF desktop
